@@ -37,5 +37,39 @@
       "Play in English or Arabic"
     ],
     "supportEmail": ""
+  },
+  {
+    "slug": "sheesh-beesh",
+    "title": "Sheesh Beesh",
+    "status": "in-lab",
+    "featured": false,
+    "genre": "Puzzle",
+    "theme": "yellow",
+    "tagline": "A match 3 where every match is a true equation.",
+    "description": "Swap number and operator tiles to make true equations like 1 + 3 = 4. Every true equation clears, tiles fall, and new ones drop in.",
+    "platforms": ["iOS", "Android"],
+    "price": "Free to play",
+    "releaseDate": "",
+    "keyArt": "",
+    "icon": "",
+    "trailer": "",
+    "trailerPoster": "",
+    "screenshots": [],
+    "stores": {
+      "appStore": "",
+      "googlePlay": ""
+    },
+    "howToPlay": [
+      { "title": "Swap two tiles", "text": "Swipe a tile toward its neighbour to swap them. A swap that makes no equation slides back for free." },
+      { "title": "Make it true", "text": "Line up five tiles across or down, like 2 + 1 = 3. True equations clear." },
+      { "title": "Meet the goals", "text": "Hit each level goal before your moves or time run out. Cascades and crosses score big." }
+    ],
+    "features": [
+      "Plus, minus, times and divide, added level by level",
+      "Cascades and crosses for big scores",
+      "Ice and locked tiles in later levels",
+      "Play in English or Arabic"
+    ],
+    "supportEmail": ""
   }
 ]
