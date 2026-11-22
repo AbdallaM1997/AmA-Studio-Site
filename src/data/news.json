@@ -25,5 +25,20 @@
       "Kinfold is a category card puzzle with an Egyptian twist. Look at the cards, drop each one into its group, and clear the board.",
       "It is coming to iOS and Android. More screenshots and a release date soon."
     ]
+  },
+  {
+    "slug": "sheesh-beesh-in-the-lab",
+    "title": "Sheesh Beesh is in the lab",
+    "date": "2026-11-16",
+    "category": "Games",
+    "theme": "yellow",
+    "image": "/images/news/sheesh-beesh-in-the-lab.jpg",
+    "game": "sheesh-beesh",
+    "excerpt": "Our next game: a match 3 where every match is a true equation.",
+    "body": [
+      "Sheesh Beesh is the Egyptian name for backgammon. It is also our next game.",
+      "Swap number and operator tiles to make true equations like 1 + 3 = 4. Every true equation clears, tiles fall, and new ones drop in. Chain cascades and crosses for big scores.",
+      "It is free to play, coming to iOS and Android, in English and Arabic. Join the newsletter to hear first when it lands."
+    ]
   }
 ]

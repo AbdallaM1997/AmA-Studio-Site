@@ -50,11 +50,18 @@
     "platforms": ["iOS", "Android"],
     "price": "Free to play",
     "releaseDate": "",
-    "keyArt": "",
-    "icon": "",
-    "trailer": "",
-    "trailerPoster": "",
-    "screenshots": [],
+    "keyArt": "/images/games/sheesh-beesh/key-art.jpg",
+    "icon": "/images/games/sheesh-beesh/icon.png",
+    "trailer": "/videos/sheesh-beesh-trailer.mp4",
+    "trailerPoster": "/images/games/sheesh-beesh/trailer-poster.jpg",
+    "screenshots": [
+      "/images/games/sheesh-beesh/screenshot-01.jpg",
+      "/images/games/sheesh-beesh/screenshot-02.jpg",
+      "/images/games/sheesh-beesh/screenshot-03.jpg",
+      "/images/games/sheesh-beesh/screenshot-04.jpg",
+      "/images/games/sheesh-beesh/screenshot-05.jpg",
+      "/images/games/sheesh-beesh/screenshot-06.jpg"
+    ],
     "stores": {
       "appStore": "",
       "googlePlay": ""
