@@ -9,7 +9,7 @@ interface Props { game: Game; featured?: boolean }
 const { game, featured = false } = Astro.props;
 
 const statusLabel: Record<string, string> = { 'coming-soon': 'Coming soon', live: 'Out now', 'in-lab': 'In the lab' };
-const artBg = { red: 'var(--red)', yellow: 'var(--yellow)', black: 'var(--black)', burgundy: 'var(--burgundy)' }[game.theme] ?? 'var(--red)';
+const artBg = { red: 'var(--red)', yellow: 'var(--yellow)', black: 'var(--black)', 'warm-red': 'var(--warm-red)' }[game.theme] ?? 'var(--red)';
 ---
 <a href={url(`/games/${game.slug}/`)} class:list={['gcard', 'on-light', { 'gcard--featured': featured }]} data-tilt>
   <div class="gcard__art ph" style={`background:${artBg}`}>

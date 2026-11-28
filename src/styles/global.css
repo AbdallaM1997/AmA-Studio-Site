@@ -9,9 +9,10 @@
   --yellow: #FFE783;
   --black: #181818;
   --cream: #F8F5EC;
-  /* Extra game theme (Kinfold), matched to the iPhone 18 Pro Burgundy finish */
-  --burgundy: #6B0A1A;
-  --burgundy-metal: #8A2433; /* the lighter aluminium band on the phone frame */
+  /* Extra game theme (Kinfold): a warmer, sunset red that matches the game's art */
+  --warm-red: #F26A2A;
+  /* Phone mockup band, matched to the iPhone 18 Pro Burgundy finish */
+  --burgundy-metal: #8A2433;
 
   /* Theme roles: page background + ink (text, rules). Dark mode swaps them below.
      Use these for page surfaces; use the brand colors directly on yellow/red panels. */

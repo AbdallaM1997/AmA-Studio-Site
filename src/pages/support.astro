@@ -7,7 +7,7 @@ import games from '../data/games.json';
 import Icon from '../components/Icon.astro';
 
 const statusLabel: Record<string, string> = { 'coming-soon': 'Coming soon', live: 'Out now', 'in-lab': 'In the lab' };
-const themeBg = (t: string) => ({ red: 'var(--red)', yellow: 'var(--yellow)', black: 'var(--black)', burgundy: 'var(--burgundy)' } as Record<string, string>)[t] ?? 'var(--red)';
+const themeBg = (t: string) => ({ red: 'var(--red)', yellow: 'var(--yellow)', black: 'var(--black)', 'warm-red': 'var(--warm-red)' } as Record<string, string>)[t] ?? 'var(--red)';
 const steps = [
   { title: 'Which game', text: "Tell us the game you're playing and the level you're on." },
   { title: 'Your device', text: 'The phone and its system version. For example iPhone 15, iOS 19 or Samsung A54, Android 15.' },

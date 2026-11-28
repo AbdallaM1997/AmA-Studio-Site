@@ -13,7 +13,7 @@ export function getStaticPaths() {
 const { game } = Astro.props;
 const others = games.filter((g) => g.slug !== game.slug);
 const statusLabel: Record<string, string> = { 'coming-soon': 'Coming soon', live: 'Out now', 'in-lab': 'In the lab' };
-const artBg = { red: 'var(--red)', yellow: 'var(--yellow)', black: 'var(--black)', burgundy: 'var(--burgundy)' }[game.theme] ?? 'var(--red)';
+const artBg = { red: 'var(--red)', yellow: 'var(--yellow)', black: 'var(--black)', 'warm-red': 'var(--warm-red)' }[game.theme] ?? 'var(--red)';
 const shots = game.screenshots.length ? game.screenshots : Array.from({ length: 5 }, () => '');
 const hasStores = game.stores.appStore || game.stores.googlePlay;
 const poster = ('trailerPoster' in game && game.trailerPoster) || game.keyArt;

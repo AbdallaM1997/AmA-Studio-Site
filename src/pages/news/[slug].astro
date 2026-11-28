@@ -16,7 +16,7 @@ export function getStaticPaths() {
 }
 const { post } = Astro.props;
 const date = new Date(post.date + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-const bg = { red: 'var(--red)', yellow: 'var(--yellow)', black: 'var(--black)', burgundy: 'var(--burgundy)' }[post.theme] ?? 'var(--yellow)';
+const bg = { red: 'var(--red)', yellow: 'var(--yellow)', black: 'var(--black)', 'warm-red': 'var(--warm-red)' }[post.theme] ?? 'var(--yellow)';
 const words = post.title.split(/\s+/);
 const wordCount = post.body.join(' ').split(/\s+/).length;
 const readMins = Math.max(1, Math.round(wordCount / 200));

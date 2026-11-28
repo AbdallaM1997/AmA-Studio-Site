@@ -14,7 +14,7 @@ const others = games.filter((g) => g !== featured).slice(0, 2);
 const latest = postsNewestFirst.slice(0, 3);
 const statusLabel: Record<string, string> = { 'coming-soon': 'Coming soon', live: 'Out now', 'in-lab': 'In the lab' };
 const stageBg = (t: string) => (t === 'yellow' ? 'var(--cream)' : 'var(--yellow)');
-const themeBg = (t: string) => ({ red: 'var(--red)', yellow: 'var(--yellow)', black: 'var(--black)', burgundy: 'var(--burgundy)' } as Record<string, string>)[t] ?? 'var(--red)';
+const themeBg = (t: string) => ({ red: 'var(--red)', yellow: 'var(--yellow)', black: 'var(--black)', 'warm-red': 'var(--warm-red)' } as Record<string, string>)[t] ?? 'var(--red)';
 ---
 <Base splash>
   <!-- 01 / HOME -->

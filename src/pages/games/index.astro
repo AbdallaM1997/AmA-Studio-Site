@@ -9,7 +9,7 @@ import Icon from '../../components/Icon.astro';
 
 const statusLabel: Record<string, string> = { 'coming-soon': 'Coming soon', live: 'Out now', 'in-lab': 'In the lab' };
 const stageBg = (t: string) => (t === 'yellow' ? 'var(--cream)' : 'var(--yellow)');
-const themeBg = (t: string) => ({ red: 'var(--red)', yellow: 'var(--yellow)', black: 'var(--black)', burgundy: 'var(--burgundy)' } as Record<string, string>)[t] ?? 'var(--red)';
+const themeBg = (t: string) => ({ red: 'var(--red)', yellow: 'var(--yellow)', black: 'var(--black)', 'warm-red': 'var(--warm-red)' } as Record<string, string>)[t] ?? 'var(--red)';
 const featured = games.find((g) => g.featured) ?? games[0];
 const platforms = [...new Set(games.flatMap((g) => g.platforms))];
 ---
