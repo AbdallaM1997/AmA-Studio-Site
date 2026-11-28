@@ -3,7 +3,7 @@ import { url } from '../lib/url';
 interface Post { slug: string; title: string; date: string; category: string; theme: string; excerpt: string; image?: string }
 interface Props { post: Post }
 const { post } = Astro.props;
-const bg = { red: 'var(--red)', yellow: 'var(--yellow)', black: 'var(--black)' }[post.theme] ?? 'var(--yellow)';
+const bg = { red: 'var(--red)', yellow: 'var(--yellow)', black: 'var(--black)', burgundy: 'var(--burgundy)' }[post.theme] ?? 'var(--yellow)';
 const sq = post.theme === 'black' ? 'yellow' : post.theme === 'red' ? 'black' : 'red';
 const date = new Date(post.date + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 ---

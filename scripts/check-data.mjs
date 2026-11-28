@@ -12,7 +12,7 @@ const site = read('site.json');
 const games = read('games.json');
 const news = read('news.json');
 
-const THEMES = ['red', 'yellow', 'black'];
+const THEMES = ['red', 'yellow', 'black', 'burgundy'];
 const STATUS = ['coming-soon', 'live', 'in-lab'];
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;

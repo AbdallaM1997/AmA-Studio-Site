@@ -12,7 +12,7 @@ const latest = posts[0];
 const categories = [...new Set(posts.map((p) => p.category))];
 const fmt = (d: string, month: 'short' | 'long' = 'short') =>
   new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month, year: 'numeric' });
-const themeBg = (t: string) => ({ red: 'var(--red)', yellow: 'var(--yellow)', black: 'var(--black)' } as Record<string, string>)[t] ?? 'var(--yellow)';
+const themeBg = (t: string) => ({ red: 'var(--red)', yellow: 'var(--yellow)', black: 'var(--black)', burgundy: 'var(--burgundy)' } as Record<string, string>)[t] ?? 'var(--yellow)';
 const squares = (t: string) => (t === 'red' ? ['yellow', 'black'] : t === 'black' ? ['red', 'yellow'] : ['red', 'black']);
 ---
 <Base title="News" description="Devlogs, launches and studio news from AmA Studio.">

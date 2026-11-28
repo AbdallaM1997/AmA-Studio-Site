@@ -13,7 +13,8 @@ const featured = games.find((g) => g.featured) ?? games[0];
 const others = games.filter((g) => g !== featured).slice(0, 2);
 const latest = postsNewestFirst.slice(0, 3);
 const statusLabel: Record<string, string> = { 'coming-soon': 'Coming soon', live: 'Out now', 'in-lab': 'In the lab' };
-const themeBg = (t: string) => ({ red: 'var(--red)', yellow: 'var(--yellow)', black: 'var(--black)' } as Record<string, string>)[t] ?? 'var(--red)';
+const stageBg = (t: string) => (t === 'yellow' ? 'var(--cream)' : 'var(--yellow)');
+const themeBg = (t: string) => ({ red: 'var(--red)', yellow: 'var(--yellow)', black: 'var(--black)', burgundy: 'var(--burgundy)' } as Record<string, string>)[t] ?? 'var(--red)';
 ---
 <Base splash>
   <!-- 01 / HOME -->
@@ -69,9 +70,10 @@ const themeBg = (t: string) => ({ red: 'var(--red)', yellow: 'var(--yellow)', bl
     {featured && (
       <div class="hband">
         <a href={url(`/games/${featured.slug}/`)} class="hband__art on-light" style={`background:${themeBg(featured.theme)}`} data-reveal="wipe" data-parallax tabindex="-1" aria-hidden="true">
-          <span class="stage-sq" aria-hidden="true" data-depth="-10"></span>
+          <span class="stage-sq" aria-hidden="true" data-depth="-10" style={`--stage:${stageBg(featured.theme)}`}></span>
           {featured.trailer && (
-            <div class="hband__phone" data-depth="14">
+            <div class="hband__phone iphone" data-depth="14">
+              <span class="iphone__island" aria-hidden="true"></span>
               <video class="hband__media" src={url(featured.trailer)} poster={url(('trailerPoster' in featured && featured.trailerPoster) || featured.keyArt)} muted loop playsinline preload="none" data-lazy-video></video>
             </div>
           )}
@@ -389,11 +391,9 @@ const themeBg = (t: string) => ({ red: 'var(--red)', yellow: 'var(--yellow)', bl
   /* Trailer: the whole portrait video in a phone frame, key art behind it */
   .hband__art { display: flex; align-items: center; justify-content: center; }
   .hband__phone {
-    position: relative; z-index: 2; height: clamp(380px, 34vw, 580px); aspect-ratio: 9 / 16; background: var(--black);
-    border: 10px solid var(--black); border-radius: 34px; overflow: hidden; box-shadow: 12px 12px 0 var(--black);
+    position: relative; z-index: 2; height: clamp(380px, 34vw, 580px); aspect-ratio: 9 / 19.5; --h: clamp(380px, 34vw, 580px);
     transition: translate .6s var(--ease-out);
   }
-  .hband__phone video, .hband__phone img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 24px; }
   .hband__text {
     flex: 0 1 calc(var(--side) + min(100%, var(--max)) * .5); min-width: 0;
     padding: clamp(40px, 6vw, 88px) calc(var(--side) + var(--gutter)) clamp(40px, 6vw, 88px) clamp(28px, 4vw, 64px);

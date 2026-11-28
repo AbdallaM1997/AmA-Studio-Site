@@ -9,6 +9,9 @@
   --yellow: #FFE783;
   --black: #181818;
   --cream: #F8F5EC;
+  /* Extra game theme (Kinfold), matched to the iPhone 18 Pro Burgundy finish */
+  --burgundy: #6B0A1A;
+  --burgundy-metal: #8A2433; /* the lighter aluminium band on the phone frame */
 
   /* Theme roles: page background + ink (text, rules). Dark mode swaps them below.
      Use these for page surfaces; use the brand colors directly on yellow/red panels. */
@@ -250,15 +253,36 @@ html.splash-on .pager { display: none; }
   content: ''; flex: none; width: 7px; height: 7px; background: var(--red); transform: rotate(-14deg);
 }
 
-/* Trailer stage: one big tilted yellow square behind a phone, so the video is the focus */
+/* Trailer stage: one big tilted square behind a phone, so the video is the focus.
+   Yellow by default; set --stage (cream on yellow panels) so it never matches the background. */
 .stage-sq {
   --sz: min(64%, 500px);
   position: absolute; left: 50%; top: 50%; z-index: 0; width: var(--sz); aspect-ratio: 1;
   margin: calc(var(--sz) / -2) 0 0 calc(var(--sz) / -2);
-  background: var(--yellow); border: 2px solid var(--black); box-shadow: 14px 14px 0 var(--black);
+  background: var(--stage, var(--yellow)); border: 2px solid var(--black); box-shadow: 14px 14px 0 var(--black);
   rotate: -9deg; pointer-events: none; transition: translate .6s var(--ease-out);
 }
 @media (prefers-reduced-motion: reduce) { .stage-sq { transition: none; } }
+
+/* Phone mockup in the iPhone 18 Pro look: a burgundy aluminium band, thin black bezel,
+   Dynamic Island, side buttons. Flat colors and a hard shadow only, like the rest of the brand.
+   Markup: <div class="iphone ..."><span class="iphone__island"></span> video/img </div> */
+.iphone {
+  position: relative; background: var(--black); padding: 7px; border: 0; border-radius: 44px;
+  box-shadow: 0 0 0 4px var(--burgundy-metal), 12px 12px 0 4px var(--black);
+}
+.iphone > video, .iphone > img, .iphone > .iphone__screen { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 37px; overflow: hidden; }
+.iphone__island {
+  position: absolute; z-index: 3; top: 17px; left: 50%; width: 30%; height: 22px; margin-left: -15%;
+  background: var(--black); border-radius: 999px; pointer-events: none;
+}
+/* Left: Action button, volume up, volume down. Right: side button. */
+.iphone::before, .iphone::after {
+  content: ''; position: absolute; width: 4px; background: var(--burgundy-metal); pointer-events: none;
+}
+.iphone::before { left: -8px; top: 17%; height: 5%; border-radius: 3px 0 0 3px;
+  box-shadow: 0 calc(var(--h, 520px) * .085) 0 var(--burgundy-metal), 0 calc(var(--h, 520px) * .17) 0 var(--burgundy-metal); }
+.iphone::after { right: -8px; top: 26%; height: 12%; border-radius: 0 3px 3px 0; }
 
 /* ---------- Message forms (home contact, support). Sending: src/scripts/forms.ts ---------- */
 .cform { width: 100%; max-width: 720px; display: flex; flex-direction: column; gap: 20px; }
