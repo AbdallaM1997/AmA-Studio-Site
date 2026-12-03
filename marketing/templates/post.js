@@ -116,6 +116,26 @@
       P.images = [P.video];
       build.screens();
     },
+    full() {
+      const bg = el('div', 'bg');
+      bg.appendChild(media(P.video, P.videoStart));
+      post.appendChild(bg);
+      const ov = (cls, html, times) => { const e = el('div', 'ov ' + cls, html); e.dataset.t = JSON.stringify(times); post.appendChild(e); return e; };
+      const tags = '<i class="tag"></i><i class="tag y"></i>';
+      if (P.hook) ov('card hook', `<div class="ar">${esc(P.hook.ar)}</div><div class="en">${esc(P.hook.en)}</div>${tags}`, P.hook.t);
+      if (P.mark) { const m = ov('mark', '', P.mark.t); Object.assign(m.style, { left: P.mark.x - P.mark.w / 2 + 'px', top: P.mark.y - P.mark.h / 2 + 'px', width: P.mark.w + 'px', height: P.mark.h + 'px', rotate: (P.mark.r || -6) + 'deg' }); }
+      (P.countdown || []).forEach(([n, a, b]) => ov('count', esc(n), [a, b]));
+      if (P.answer) ov('card answer', `<div class="ar">${esc(P.answer.ar)}</div><div class="en">${esc(P.answer.en)}</div>${tags}`, P.answer.t);
+      if (P.timer) { const tm = ov('timer', `<b>0.0</b><span>${esc(P.timer.label || 'sec')}</span>`, P.timer.t); tm.dataset.timer = JSON.stringify(P.timer); }
+      if (P.end) {
+        const e = ov('card end', '', P.end.t);
+        e.appendChild(el('div', 'en small', esc(P.end.label)));
+        e.appendChild(el('div', 'ar', esc(P.end.ar)));
+        e.appendChild(headline(P.end.headline));
+        const row = el('div', 'row'); row.appendChild(logo()); row.appendChild(el('span', 'url', esc(P.url ?? 'amastudios.net'))); e.appendChild(row);
+        e.insertAdjacentHTML('beforeend', '<i class="tag"></i>');
+      }
+    },
     profile() {
       post.appendChild(logo());
     },
@@ -128,12 +148,12 @@
     },
   };
   (build[template] || build.announce)();
-  if (template !== 'profile') squares();
+  if (template !== 'profile' && template !== 'full') squares();
 
   // ---------- Fit the headline: shrink until every line fits and the post doesn't overflow ----------
   function fit() {
     const h = post.querySelector('.headline');
-    if (!h || template === 'cover') return;
+    if (!h || template === 'cover' || template === 'full') return;
     const start = { tall: 19, box: 15, wide: 13, strip: 13 }[aspect] * (P.headlineScale || 1);
     const m = post.querySelector('.media');
     const minMedia = aspect === 'wide' ? 0 : F.h * (aspect === 'tall' ? (template === 'clip' ? .5 : .38) : .34);
@@ -176,7 +196,8 @@
     const start = +v.dataset.start || 0;
     const end = +v.dataset.end || v.duration || start + 1;
     const span = Math.max(.1, end - start);
-    const target = start + (t % span);
+    let target = start + (t % span);
+    if (P.freeze) target = t < P.freeze.dur ? P.freeze.src : P.freeze.src + (t - P.freeze.dur);
     return new Promise((res) => {
       if (Math.abs(v.currentTime - target) < .001) return res();
       const done = () => { v.removeEventListener('seeked', done); res(); };
@@ -186,7 +207,27 @@
     });
   }
 
+
+  // Overlays of the "full" template: each has [in, out] seconds; pop in, drop out. Driven per frame (no CSS animation).
+  const easePop = (x) => { const c1 = 1.70158 * 1.3, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+  function tickOverlays(t) {
+    document.querySelectorAll('.ov').forEach((e) => {
+      const [a, b] = JSON.parse(e.dataset.t || '[0, 999]');
+      const k = Math.min(1, Math.max(0, (t - a) / .35)), o = Math.min(1, Math.max(0, (b - t) / .25));
+      const vis = t >= a && t <= b;
+      e.style.opacity = vis ? Math.min(1, k * 3, o) : 0;
+      const s = vis ? easePop(k) * (.85 + .15 * o) : 0;
+      e.style.transform = e.classList.contains('end') ? `translateY(${(1 - Math.min(1, easePop(k))) * 120}%)` : `scale(${Math.max(0, s)})`;
+      if (e.dataset.timer) {
+        const T = JSON.parse(e.dataset.timer), v = Math.max(0, Math.min(t, T.stop) - T.from);
+        e.querySelector('b').textContent = v.toFixed(1);
+        e.classList.toggle('done', t >= T.stop);
+        e.querySelector('span').textContent = t >= T.stop ? (T.doneLabel || 'cleared') : (T.label || 'sec');
+      }
+    });
+  }
   window.__seek = async (t) => {
+    tickOverlays(t);
     for (const a of document.getAnimations()) { a.pause(); a.currentTime = t * 1000; }
     await Promise.all([...document.querySelectorAll('video')].map((v) => seekVideo(v, t)));
     await new Promise((r) => { requestAnimationFrame(() => requestAnimationFrame(r)); setTimeout(r, 200); });

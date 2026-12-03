@@ -1,0 +1,88 @@
+{
+  "template": "full",
+  "theme": "black",
+  "video": "marketing/clips/kinfold-level-12-20261019-121041.mp4",
+  "videoStart": 0,
+  "freeze": {
+    "src": 0.3,
+    "dur": 2.8
+  },
+  "duration": 15.0,
+  "stillAt": 1.0,
+  "formats": [
+    "story"
+  ],
+  "videos": [
+    "story"
+  ],
+  "hook": {
+    "ar": "الكارت ده يروح فين؟",
+    "en": "Where does this card go?",
+    "t": [
+      0.1,
+      2.75
+    ]
+  },
+  "mark": {
+    "x": 536,
+    "y": 925,
+    "w": 230,
+    "h": 235,
+    "r": -6,
+    "t": [
+      0.5,
+      2.75
+    ]
+  },
+  "countdown": [
+    [
+      "3",
+      0.75,
+      1.35
+    ],
+    [
+      "2",
+      1.4,
+      2.0
+    ],
+    [
+      "1",
+      2.05,
+      2.65
+    ]
+  ],
+  "answer": {
+    "ar": "بيفتح مجموعة جديدة: معالم القاهرة",
+    "en": "It starts a new group: Cairo Landmarks",
+    "t": [
+      3.6,
+      6.4
+    ]
+  },
+  "end": {
+    "label": "Kinfold · Out 14 November",
+    "ar": "نازلة السبت · تابعنا",
+    "headline": [
+      "Out",
+      "Saturday"
+    ],
+    "t": [
+      12.0,
+      15.0
+    ]
+  },
+  "captions": {
+    "instagram": "Where does this card go? Answer in the comments before the countdown ends. Kinfold is out this Saturday, 14 November, on iOS and Android. Follow so you don't miss it.\n\nالكارت ده يروح فين؟ جاوب في الكومنتات قبل ما العد يخلص. Kinfold نازلة السبت ده ١٤ نوفمبر على iOS و Android. تابعنا علشان ما تفوتكش.",
+    "facebook": "Where does this card go? Answer in the comments before the countdown ends. Kinfold is out this Saturday, 14 November, on iOS and Android. Follow the page so you don't miss it.\n\nالكارت ده يروح فين؟ جاوب في الكومنتات قبل ما العد يخلص. Kinfold نازلة السبت ده ١٤ نوفمبر على iOS و Android. تابع الصفحة علشان ما تفوتكش.",
+    "tiktok": "Where does this card go? Out Saturday, 14 November.",
+    "youtube": "Where does this card go? Kinfold is out Saturday, 14 November, on iOS and Android."
+  },
+  "hashtags": [
+    "Kinfold",
+    "PuzzleGame",
+    "MobileGames",
+    "IndieGame",
+    "MadeInEgypt"
+  ],
+  "altText": "Kinfold level 12 paused on a building card with a 3-2-1 countdown asking where it goes, then the answer: it starts the Cairo Landmarks group."
+}

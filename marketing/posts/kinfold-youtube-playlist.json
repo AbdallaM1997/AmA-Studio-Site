@@ -1,0 +1,13 @@
+{
+  "template": "game",
+  "theme": "red",
+  "label": "Play it",
+  "headline": ["Egypt", "Edition"],
+  "text": "A bright card puzzle set in Egypt.",
+  "cta": "iOS + Android",
+  "image": "/images/games/kinfold/key-art.jpg",
+  "formats": ["youtube-thumb"],
+  "videos": ["youtube-thumb"],
+  "duration": 8,
+  "altText": "Kinfold key art next to the words Kinfold Egypt Edition on a red background."
+}

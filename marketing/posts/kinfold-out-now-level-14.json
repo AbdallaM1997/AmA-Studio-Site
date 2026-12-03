@@ -1,0 +1,42 @@
+{
+  "template": "clip",
+  "theme": "black",
+  "label": "Play it",
+  "headline": [
+    "Last card",
+    "wins"
+  ],
+  "text": "Pyramids, scarabs, ankhs. Every card is from Egypt.",
+  "cta": "Out now",
+  "video": "marketing/clips/reel/level-14b.webm",
+  "videoStart": 0,
+  "videoEnd": 15.5,
+  "formats": [
+    "story"
+  ],
+  "videos": [
+    "story"
+  ],
+  "duration": 15.5,
+  "stillAt": 5,
+  "captions": {
+    "instagram": "Pyramids, scarabs and ankhs. Every card in Kinfold is something from Egypt. Kinfold is out now on iOS and Android. Link in bio.\n\nأهرامات وجعارين ومفاتيح حياة. كل كارت في Kinfold حاجة من مصر. Kinfold نزلت خلاص على iOS و Android. اللينك في البايو.",
+    "facebook": "Pyramids, scarabs and ankhs. Every card in Kinfold is something from Egypt. Kinfold is out now on iOS and Android. Download: https://amastudios.net/\n\nأهرامات وجعارين ومفاتيح حياة. كل كارت في Kinfold حاجة من مصر. Kinfold نزلت خلاص على iOS و Android.",
+    "tiktok": "Pyramids, scarabs and ankhs. Kinfold is out now. Link in bio.",
+    "youtube": "Pyramids, scarabs and ankhs. Every card in Kinfold is something from Egypt. Kinfold is out now on iOS and Android. https://amastudios.net/"
+  },
+  "hashtags": [
+    "Kinfold",
+    "PuzzleGame",
+    "MobileGames",
+    "IndieGame",
+    "MadeInEgypt",
+    "OutNow"
+  ],
+  "altText": "Kinfold level 14 gameplay in a phone frame, ending on the Level complete screen.",
+  "videoMeta": {
+    "source": "marketing/clips/kinfold-level-14-20261019-121109.mp4",
+    "trimStart": 0.6,
+    "holdEnd": 2.7
+  }
+}

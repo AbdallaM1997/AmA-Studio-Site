@@ -1,0 +1,57 @@
+{
+  "template": "full",
+  "theme": "black",
+  "video": "marketing/clips/reel/level-08-full.webm",
+  "videoStart": 0.8,
+  "formats": [
+    "story"
+  ],
+  "videos": [
+    "story"
+  ],
+  "duration": 14.5,
+  "stillAt": 1.2,
+  "hook": {
+    "ar": "تقدر تخلّصها في ١٥ ثانية؟",
+    "en": "Can you clear it in 15 seconds?",
+    "t": [
+      0.1,
+      2.4
+    ]
+  },
+  "timer": {
+    "from": 0.4,
+    "stop": 10.4,
+    "label": "sec",
+    "doneLabel": "cleared",
+    "t": [
+      2.3,
+      11.5
+    ]
+  },
+  "end": {
+    "label": "Kinfold · Level 9 next Sunday",
+    "ar": "تابعنا علشان المستوى ٩",
+    "headline": [
+      "Follow for",
+      "level 9"
+    ],
+    "t": [
+      11.0,
+      14.5
+    ]
+  },
+  "captions": {
+    "instagram": "Can you clear Level 8 in 15 seconds? We did it in 10. Your turn when Kinfold comes out on iOS and Android. Level 9 next Sunday: follow so you don't miss it.\n\nتقدر تخلّص المستوى ٨ في ١٥ ثانية؟ إحنا خلّصناه في ١٠. المستوى ٩ الأحد الجاي، تابعنا علشان ما يفوتكش.",
+    "facebook": "Can you clear Level 8 in 15 seconds? We did it in 10. Kinfold is coming to iOS and Android. Level 9 next Sunday: follow the page so you don't miss it.\n\nتقدر تخلّص المستوى ٨ في ١٥ ثانية؟ إحنا خلّصناه في ١٠. المستوى ٩ الأحد الجاي، تابع الصفحة علشان ما يفوتكش.",
+    "tiktok": "Can you clear it in 15 seconds? Level 9 next Sunday."
+  },
+  "hashtags": [
+    "Kinfold",
+    "PuzzleGame",
+    "MobileGames",
+    "IndieGame",
+    "MadeInEgypt"
+  ],
+  "altText": "Kinfold level 8 gameplay filling the screen, with a timer that stops at 10 seconds and an end card asking to follow for level 9."
+}

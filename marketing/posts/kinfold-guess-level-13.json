@@ -1,0 +1,88 @@
+{
+  "template": "full",
+  "theme": "black",
+  "video": "marketing/clips/kinfold-level-13-20261019-121055.mp4",
+  "videoStart": 0,
+  "freeze": {
+    "src": 0.3,
+    "dur": 2.8
+  },
+  "duration": 15.0,
+  "stillAt": 1.0,
+  "formats": [
+    "story"
+  ],
+  "videos": [
+    "story"
+  ],
+  "hook": {
+    "ar": "الكارت ده يروح فين؟",
+    "en": "Where does this card go?",
+    "t": [
+      0.1,
+      2.75
+    ]
+  },
+  "mark": {
+    "x": 300,
+    "y": 1236,
+    "w": 160,
+    "h": 185,
+    "r": -6,
+    "t": [
+      0.5,
+      2.75
+    ]
+  },
+  "countdown": [
+    [
+      "3",
+      0.75,
+      1.35
+    ],
+    [
+      "2",
+      1.4,
+      2.0
+    ],
+    [
+      "1",
+      2.05,
+      2.65
+    ]
+  ],
+  "answer": {
+    "ar": "مع آلهة مصر القديمة",
+    "en": "With the Ancient Gods",
+    "t": [
+      5.2,
+      7.9
+    ]
+  },
+  "end": {
+    "label": "Kinfold · Out 14 November",
+    "ar": "بعد يومين · تابعنا",
+    "headline": [
+      "Out",
+      "in 2 days"
+    ],
+    "t": [
+      12.0,
+      15.0
+    ]
+  },
+  "captions": {
+    "instagram": "Where does this card go? Answer in the comments before the countdown ends. Two days left: Kinfold is out Saturday, 14 November, on iOS and Android.\n\nالكارت ده يروح فين؟ جاوب في الكومنتات قبل ما العد يخلص. فاضل يومين: Kinfold نازلة السبت ١٤ نوفمبر على iOS و Android.",
+    "facebook": "Where does this card go? Answer in the comments before the countdown ends. Two days left: Kinfold is out Saturday, 14 November, on iOS and Android. Follow the page for the link.\n\nالكارت ده يروح فين؟ جاوب في الكومنتات قبل ما العد يخلص. فاضل يومين: Kinfold نازلة السبت ١٤ نوفمبر. تابع الصفحة علشان اللينك.",
+    "tiktok": "Where does this card go? Two days left.",
+    "youtube": "Where does this card go? Two days until Kinfold is out, Saturday 14 November."
+  },
+  "hashtags": [
+    "Kinfold",
+    "PuzzleGame",
+    "MobileGames",
+    "IndieGame",
+    "MadeInEgypt"
+  ],
+  "altText": "Kinfold level 13 paused on a jackal card with a 3-2-1 countdown asking where it goes, then the answer: with the Ancient Gods."
+}

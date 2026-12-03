@@ -25,6 +25,7 @@ const FORMATS = {
   'linkedin-cover': { w: 1128, h: 191, use: 'LinkedIn company page cover' },
   'youtube-banner': { w: 2560, h: 1440, use: 'YouTube channel banner (keep text in the middle)' },
   'x-header': { w: 1500, h: 500, use: 'X / Twitter header' },
+  'youtube-thumb': { w: 1280, h: 720, use: 'YouTube video / playlist thumbnail (16:9)' },
 };
 
 // ---------- args ----------

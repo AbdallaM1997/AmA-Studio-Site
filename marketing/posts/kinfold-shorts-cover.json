@@ -1,0 +1,11 @@
+{
+  "template": "game",
+  "theme": "yellow",
+  "label": "Kinfold Shorts",
+  "headline": ["Can you", "clear it"],
+  "text": "A bright card puzzle set in Egypt.",
+  "cta": "iOS + Android",
+  "image": "/images/games/kinfold/key-art.jpg",
+  "formats": ["story"],
+  "altText": "Kinfold key art above the words Can you clear it on a yellow background."
+}

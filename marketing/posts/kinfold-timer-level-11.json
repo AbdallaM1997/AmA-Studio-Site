@@ -1,0 +1,58 @@
+{
+  "template": "full",
+  "theme": "black",
+  "video": "marketing/clips/kinfold-level-11-20261019-121027.mp4",
+  "videoStart": 0,
+  "duration": 13.0,
+  "stillAt": 1.2,
+  "formats": [
+    "story"
+  ],
+  "videos": [
+    "story"
+  ],
+  "hook": {
+    "ar": "تقدر تخلّصها في ١٠ ثواني؟",
+    "en": "Can you clear it in 10 seconds?",
+    "t": [
+      0.1,
+      2.4
+    ]
+  },
+  "timer": {
+    "from": 0.3,
+    "stop": 8.75,
+    "label": "sec",
+    "doneLabel": "cleared",
+    "t": [
+      2.3,
+      10.0
+    ]
+  },
+  "end": {
+    "label": "Kinfold · Out 14 November",
+    "ar": "نازلة السبت · تابعنا",
+    "headline": [
+      "Out",
+      "Saturday"
+    ],
+    "t": [
+      10.0,
+      13.0
+    ]
+  },
+  "captions": {
+    "instagram": "Can you clear Level 11 in 10 seconds? Write your guess for our time in the comments. Kinfold is out this Saturday, 14 November, on iOS and Android. Follow so you can try it first.\n\nتقدر تخلّص المستوى ١١ في ١٠ ثواني؟ اكتب في الكومنتات تفتكر إحنا خلّصناه في كام. Kinfold نازلة السبت ده ١٤ نوفمبر. تابعنا علشان تجربها الأول.",
+    "facebook": "Can you clear Level 11 in 10 seconds? Write your guess for our time in the comments. Kinfold is out this Saturday, 14 November, on iOS and Android. Follow the page so you can try it first.\n\nتقدر تخلّص المستوى ١١ في ١٠ ثواني؟ اكتب في الكومنتات تفتكر إحنا خلّصناه في كام. Kinfold نازلة السبت ده ١٤ نوفمبر. تابع الصفحة علشان تجربها الأول.",
+    "tiktok": "Can you clear it in 10 seconds? Out Saturday.",
+    "youtube": "Can you clear Kinfold level 11 in 10 seconds? Out Saturday, 14 November, on iOS and Android."
+  },
+  "hashtags": [
+    "Kinfold",
+    "PuzzleGame",
+    "MobileGames",
+    "IndieGame",
+    "MadeInEgypt"
+  ],
+  "altText": "Kinfold level 11 gameplay with a timer that stops at 8.5 seconds, then an end card: out Saturday, 14 November."
+}

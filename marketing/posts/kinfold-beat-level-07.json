@@ -1,0 +1,58 @@
+{
+  "template": "full",
+  "theme": "black",
+  "video": "marketing/clips/kinfold-level-07-20261019-120922.mp4",
+  "videoStart": 0,
+  "duration": 13.0,
+  "stillAt": 1.2,
+  "formats": [
+    "story"
+  ],
+  "videos": [
+    "story"
+  ],
+  "hook": {
+    "ar": "فكّر إنك أسرع مننا؟",
+    "en": "Think you're faster than us?",
+    "t": [
+      0.1,
+      2.4
+    ]
+  },
+  "timer": {
+    "from": 0.3,
+    "stop": 8.81,
+    "label": "sec",
+    "doneLabel": "our time",
+    "t": [
+      2.3,
+      10.0
+    ]
+  },
+  "end": {
+    "label": "Kinfold · Out 14 November",
+    "ar": "نازلة بكرة · تابعنا",
+    "headline": [
+      "Out",
+      "tomorrow"
+    ],
+    "t": [
+      10.0,
+      13.0
+    ]
+  },
+  "captions": {
+    "instagram": "Level 7 in 8.5 seconds. Think you can beat it? You can try tomorrow: Kinfold is out Saturday, 14 November, on iOS and Android. Tag the friend you'll race.\n\nالمستوى ٧ في ٨.٥ ثانية. فاكر إنك أسرع؟ تقدر تجرب بكرة: Kinfold نازلة السبت ١٤ نوفمبر. منشن صاحبك اللي هتسابقه.",
+    "facebook": "Level 7 in 8.5 seconds. Think you can beat it? You can try tomorrow: Kinfold is out Saturday, 14 November, on iOS and Android. Tag the friend you'll race.\n\nالمستوى ٧ في ٨.٥ ثانية. فاكر إنك أسرع؟ تقدر تجرب بكرة: Kinfold نازلة السبت ١٤ نوفمبر. منشن صاحبك اللي هتسابقه.",
+    "tiktok": "8.5 seconds. Beat it tomorrow.",
+    "youtube": "Kinfold level 7 in 8.5 seconds. Beat it tomorrow: out Saturday, 14 November, on iOS and Android."
+  },
+  "hashtags": [
+    "Kinfold",
+    "PuzzleGame",
+    "MobileGames",
+    "IndieGame",
+    "MadeInEgypt"
+  ],
+  "altText": "Kinfold level 7 gameplay with a timer that stops at 8.5 seconds and an end card: out tomorrow."
+}

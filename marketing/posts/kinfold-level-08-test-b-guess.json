@@ -1,0 +1,87 @@
+{
+  "template": "full",
+  "theme": "black",
+  "video": "marketing/clips/reel/level-08-full.webm",
+  "videoStart": 0,
+  "freeze": {
+    "src": 2.15,
+    "dur": 2.8
+  },
+  "formats": [
+    "story"
+  ],
+  "videos": [
+    "story"
+  ],
+  "duration": 15.0,
+  "stillAt": 1.0,
+  "hook": {
+    "ar": "الكارت ده يروح فين؟",
+    "en": "Where does this card go?",
+    "t": [
+      0.1,
+      2.75
+    ]
+  },
+  "mark": {
+    "x": 416,
+    "y": 740,
+    "w": 225,
+    "h": 265,
+    "r": -6,
+    "t": [
+      0.5,
+      2.75
+    ]
+  },
+  "countdown": [
+    [
+      "3",
+      0.75,
+      1.35
+    ],
+    [
+      "2",
+      1.4,
+      2.0
+    ],
+    [
+      "1",
+      2.05,
+      2.65
+    ]
+  ],
+  "answer": {
+    "ar": "بيفتح مجموعة جديدة: الآثار العظيمة",
+    "en": "It starts a new group: Great Monuments",
+    "t": [
+      3.6,
+      6.2
+    ]
+  },
+  "end": {
+    "label": "Kinfold · Level 9 next Sunday",
+    "ar": "تابعنا علشان المستوى ٩",
+    "headline": [
+      "Follow for",
+      "level 9"
+    ],
+    "t": [
+      12.0,
+      15.0
+    ]
+  },
+  "captions": {
+    "instagram": "Where does this card go? Answer before the countdown ends. Level 9 next Sunday: follow so you don't miss it.\n\nالكارت ده يروح فين؟ جاوب قبل ما العد يخلص. المستوى ٩ الأحد الجاي، تابعنا علشان ما يفوتكش.",
+    "facebook": "Where does this card go? Answer before the countdown ends. Kinfold is coming to iOS and Android. Level 9 next Sunday: follow the page so you don't miss it.\n\nالكارت ده يروح فين؟ جاوب قبل ما العد يخلص. المستوى ٩ الأحد الجاي، تابع الصفحة علشان ما يفوتكش.",
+    "tiktok": "Where does this card go? Answer before the countdown ends."
+  },
+  "hashtags": [
+    "Kinfold",
+    "PuzzleGame",
+    "MobileGames",
+    "IndieGame",
+    "MadeInEgypt"
+  ],
+  "altText": "Kinfold level 8 gameplay paused on a temple card with a 3-2-1 countdown asking where it goes, then the answer: it starts the Great Monuments group."
+}

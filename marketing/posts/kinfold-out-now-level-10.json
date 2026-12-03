@@ -1,0 +1,41 @@
+{
+  "template": "clip",
+  "theme": "red",
+  "label": "Play it",
+  "headline": [
+    "Watch it",
+    "clear"
+  ],
+  "text": "From a full board to three stars.",
+  "cta": "Out now",
+  "video": "marketing/clips/reel/level-10.webm",
+  "videoStart": 0,
+  "videoEnd": 14.5,
+  "formats": [
+    "story"
+  ],
+  "videos": [
+    "story"
+  ],
+  "duration": 14.5,
+  "stillAt": 6,
+  "captions": {
+    "instagram": "From a full board to three stars in one go. Kinfold is out now on iOS and Android. Link in bio.\n\nمن لوحة مليانة لتلات نجوم مرة واحدة. Kinfold نزلت خلاص على iOS و Android. اللينك في البايو.",
+    "facebook": "From a full board to three stars in one go. Kinfold is out now on iOS and Android. Download: https://amastudios.net/\n\nمن لوحة مليانة لتلات نجوم مرة واحدة. Kinfold نزلت خلاص على iOS و Android.",
+    "tiktok": "From a full board to three stars in one go. Kinfold is out now. Link in bio.",
+    "youtube": "From a full board to three stars in one go. Kinfold is out now on iOS and Android. https://amastudios.net/"
+  },
+  "hashtags": [
+    "Kinfold",
+    "PuzzleGame",
+    "MobileGames",
+    "IndieGame",
+    "MadeInEgypt",
+    "OutNow"
+  ],
+  "altText": "Kinfold level 10 gameplay in a phone frame, ending on the Level complete screen.",
+  "videoMeta": {
+    "source": "marketing/clips/kinfold-level-10-20261019-121011.mp4",
+    "trimStart": 0.8
+  }
+}

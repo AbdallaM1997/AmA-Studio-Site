@@ -1,0 +1,58 @@
+{
+  "template": "full",
+  "theme": "black",
+  "video": "marketing/clips/reel/level-14b.webm",
+  "videoStart": 0,
+  "duration": 15.5,
+  "stillAt": 1.2,
+  "formats": [
+    "story"
+  ],
+  "videos": [
+    "story"
+  ],
+  "hook": {
+    "ar": "علّم على اليوم ده: ١٤ نوفمبر",
+    "en": "Mark the date: 14 November",
+    "t": [
+      0.1,
+      3.2
+    ]
+  },
+  "answer": {
+    "ar": "منشن صاحبك اللي هتسابقه",
+    "en": "Tag the friend you'll race",
+    "t": [
+      5.0,
+      8.2
+    ]
+  },
+  "end": {
+    "label": "Kinfold · iOS + Android",
+    "ar": "السبت ١٤ نوفمبر · تابعنا",
+    "headline": [
+      "Out",
+      "14 Nov"
+    ],
+    "t": [
+      12.3,
+      15.5
+    ]
+  },
+  "captions": {
+    "instagram": "Kinfold comes out on Saturday, 14 November, on iOS and Android. Tag the friend you'll race on launch day, and follow so you get the link first.\n\nKinfold نازلة السبت ١٤ نوفمبر على iOS و Android. منشن صاحبك اللي هتسابقه يوم النزول، وتابعنا علشان يوصلك اللينك الأول.",
+    "facebook": "Kinfold comes out on Saturday, 14 November, on iOS and Android. Tag the friend you'll race on launch day, and follow the page so you get the link first.\n\nKinfold نازلة السبت ١٤ نوفمبر على iOS و Android. منشن صاحبك اللي هتسابقه يوم النزول، وتابع الصفحة علشان يوصلك اللينك الأول.",
+    "tiktok": "Kinfold is out 14 November. Tag the friend you'll race.",
+    "youtube": "Kinfold comes out on Saturday, 14 November, on iOS and Android. Subscribe to get the link on launch day.",
+    "linkedin": "Our first game, Kinfold, comes out on Saturday, 14 November, on iOS and Android.\n\nIt's a category card puzzle set in Egypt: every card is something from Egyptian life and history, in English and Arabic. Built in Unity at AmA Studio in Cairo.\n\nFollow the page for launch day. https://amastudios.net/"
+  },
+  "hashtags": [
+    "Kinfold",
+    "PuzzleGame",
+    "MobileGames",
+    "IndieGame",
+    "MadeInEgypt",
+    "Egypt"
+  ],
+  "altText": "Kinfold level 14 gameplay with a card saying 'Mark the date: 14 November', a prompt to tag a friend, and an end card reading Out 14 Nov."
+}
