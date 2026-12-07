@@ -2,19 +2,21 @@
   {
     "slug": "kinfold",
     "title": "Kinfold",
-    "status": "coming-soon",
+    "status": "live",
     "featured": true,
     "genre": "Puzzle",
     "theme": "warm-red",
     "tagline": "A bright category card puzzle set in Egypt.",
     "description": "Match every card to its group and clear the board. Each card shows something from Egypt, and every category slot shows its name and its latest card.",
-    "platforms": ["iOS", "Android"],
+    "platforms": ["Android"],
     "price": "Free to play",
-    "releaseDate": "",
+    "releaseDate": "2026-12-08",
     "keyArt": "/images/games/kinfold/key-art.jpg",
     "icon": "/images/games/kinfold/icon.png",
     "trailer": "/videos/kinfold-trailer.mp4",
     "trailerPoster": "/images/games/kinfold/trailer-poster.jpg",
+    "fullTrailer": "/videos/kinfold-trailer-full.mp4",
+    "fullTrailerPoster": "/images/games/kinfold/trailer-full-poster.jpg",
     "screenshots": [
       "/images/games/kinfold/screenshot-01.jpg",
       "/images/games/kinfold/screenshot-02.jpg",
@@ -24,7 +26,7 @@
     ],
     "stores": {
       "appStore": "",
-      "googlePlay": ""
+      "googlePlay": "https://play.google.com/store/apps/details?id=com.AmAStudio.kinfold"
     },
     "howToPlay": [
       { "title": "Look at the cards", "text": "Each card shows something from Egypt. Spot what belongs together." },

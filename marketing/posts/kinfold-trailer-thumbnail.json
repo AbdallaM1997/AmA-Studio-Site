@@ -2,10 +2,15 @@
   "template": "game",
   "theme": "red",
   "label": "Official trailer",
-  "headline": ["Out now"],
+  "headline": [
+    "Out now"
+  ],
   "text": "A free card puzzle set in Egypt.",
-  "cta": "iOS + Android",
+  "cta": "Google Play",
   "image": "/images/games/kinfold/key-art.jpg",
-  "formats": ["youtube-thumb", "story"],
+  "formats": [
+    "youtube-thumb",
+    "story"
+  ],
   "altText": "Kinfold key art next to the words Out now on a red background, labelled Official trailer."
 }

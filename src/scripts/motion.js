@@ -18,12 +18,22 @@ function setupReveal() {
     items.forEach((el) => el.classList.add('is-in'));
     return;
   }
+  // A wipe starts fully clipped (clip-path), and the observer counts the clipped area as zero,
+  // so a wipe is watched through its parent box instead
+  const watched = new Map();
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      if (!e.isIntersecting) return;
+      if (e.target.hasAttribute('data-reveal')) e.target.classList.add('is-in');
+      (watched.get(e.target) || []).forEach((el) => el.classList.add('is-in'));
+      io.unobserve(e.target);
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-  items.forEach((el) => io.observe(el));
+  items.forEach((el) => {
+    const box = el.dataset.reveal === 'wipe' && el.parentElement ? el.parentElement : el;
+    if (box !== el) { if (!watched.has(box)) watched.set(box, []); watched.get(box).push(el); }
+    io.observe(box);
+  });
 
   // Safety net: anything already on screen that the observer missed (background tab, slow first frame,
   // page restored from the back/forward cache) is shown anyway

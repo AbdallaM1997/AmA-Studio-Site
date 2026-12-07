@@ -1,5 +1,7 @@
 # Kinfold launch plan: 3 → 16 November 2026
 
+> **Out of date:** Kinfold launched on Google Play on 8 Dec 2026. The current plan is `KINFOLD-LAUNCH-DECEMBER.md`.
+
 Release: **Saturday 14 November 2026**, iOS and Android.
 Starting point (2 Nov): 72 followers in total. Ads produced 91% of all views so far, while the best organic post was the "Hello" post on Instagram (10 shares, 7 follows).
 Goal for these 12 days: show the release date every day, give people one easy thing to do (answer, guess, tag, set a reminder), and build a list of people who'll play on day one.

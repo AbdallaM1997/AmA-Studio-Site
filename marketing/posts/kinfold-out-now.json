@@ -16,19 +16,19 @@
     "en": "Kinfold is out now",
     "t": [
       0.1,
-      3.0
+      3
     ]
   },
   "answer": {
     "ar": "قول لنا وصلت لأنهي مستوى",
     "en": "Tell us which level you reach",
     "t": [
-      5.0,
-      8.0
+      5,
+      8
     ]
   },
   "end": {
-    "label": "Kinfold · iOS + Android",
+    "label": "Kinfold · Google Play",
     "ar": "اللينك في البايو",
     "headline": [
       "Out",
@@ -40,11 +40,11 @@
     ]
   },
   "captions": {
-    "instagram": "Kinfold is out now on iOS and Android. Play, then tell us in the comments which level you reached. Link in bio.\n\nKinfold نزلت خلاص على iOS و Android. العب وقول لنا في الكومنتات وصلت لأنهي مستوى. اللينك في البايو.",
-    "facebook": "Kinfold is out now on iOS and Android. Play, then tell us in the comments which level you reached. Download: https://amastudios.net/\n\nKinfold نزلت خلاص على iOS و Android. العب وقول لنا في الكومنتات وصلت لأنهي مستوى.",
-    "tiktok": "Kinfold is out now. Which level will you reach? Link in bio.",
-    "youtube": "Kinfold is out now on iOS and Android. Which level will you reach? https://amastudios.net/",
-    "linkedin": "Kinfold, the first game from AmA Studio, is out now on iOS and Android.\n\nA category card puzzle set in Egypt, in English and Arabic, built in Unity in Cairo. Thank you to everyone who played the early builds and followed along.\n\nhttps://amastudios.net/"
+    "instagram": "Kinfold is out now on Google Play. Free to play. Play, then tell us in the comments which level you reached. Link in bio.\n\nKinfold (جمّعها) نزلت خلاص على Google Play ومجانية. العب وقول لنا في الكومنتات وصلت لأنهي مستوى. اللينك في البايو.",
+    "facebook": "Kinfold is out now on Google Play. Free to play. Play, then tell us in the comments which level you reached.\nhttps://play.google.com/store/apps/details?id=com.AmAStudio.kinfold\n\nKinfold (جمّعها) نزلت خلاص على Google Play ومجانية. العب وقول لنا في الكومنتات وصلت لأنهي مستوى.",
+    "tiktok": "Kinfold is out now on Google Play. Which level will you reach? Link in bio.",
+    "youtube": "Kinfold is out now on Google Play. Which level will you reach? https://play.google.com/store/apps/details?id=com.AmAStudio.kinfold",
+    "linkedin": "Kinfold, the first game from AmA Studio, is out now on Google Play.\n\nA category card puzzle set in Egypt, in English and Arabic, built in Unity in Cairo. Thank you to everyone who played the early builds and followed along.\n\nhttps://play.google.com/store/apps/details?id=com.AmAStudio.kinfold"
   },
   "hashtags": [
     "Kinfold",
@@ -54,5 +54,5 @@
     "MadeInEgypt",
     "OutNow"
   ],
-  "altText": "Kinfold level 10 gameplay with a card saying Kinfold is out now, a prompt to share your level, and an end card reading Out now."
+  "altText": "Kinfold level 10 gameplay with a card saying Kinfold is out now, a prompt to share your level, and an end card reading Out now on Google Play."
 }

@@ -89,7 +89,8 @@ const themeBg = (t: string) => ({ red: 'var(--red)', yellow: 'var(--yellow)', bl
           <p class="lead hband__tagline" data-reveal style="--d:.14s">{featured.tagline}</p>
           <p class="hband__desc" data-reveal style="--d:.2s">{featured.description}</p>
           <div class="hband__ctas" data-reveal style="--d:.26s">
-            <a href={url(`/games/${featured.slug}/`)} class="btn"><Icon name="play" /> See the game</a>
+            {featured.stores.googlePlay && <a class="btn btn--red" href={featured.stores.googlePlay} target="_blank" rel="noopener" data-umami-event="Store: Google Play" data-umami-event-game={featured.title}><Icon name="play" /> Get it on Google Play</a>}
+            <a href={url(`/games/${featured.slug}/`)} class:list={['btn', featured.stores.googlePlay && 'btn--ghost']}><Icon name="games" /> See the game</a>
             {!featured.stores.appStore && !featured.stores.googlePlay && <a class="btn btn--ghost" href="#newsletter" data-umami-event="Tell me when it's out" data-umami-event-game={featured.title}><Icon name="mail" /> Tell me when it's out</a>}
           </div>
         </div>
