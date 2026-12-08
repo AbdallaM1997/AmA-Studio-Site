@@ -23,6 +23,9 @@ const fullPoster = ('fullTrailerPoster' in game && game.fullTrailerPoster) || ga
 // A YouTube id wins over the mp4: the video loads from YouTube only when play is pressed
 const ytId = ('fullTrailerYoutube' in game && game.fullTrailerYoutube) || '';
 const hasTrailer = Boolean(ytId || fullTrailer);
+// Optional YouTube playlist: the trailer player moves on to it, and a button links to it
+const ytList = ('youtubePlaylist' in game && game.youtubePlaylist) || '';
+const ytListUrl = ytList ? `https://www.youtube.com/playlist?list=${ytList}` : '';
 const n = (i: number) => String(i + (hasTrailer ? 1 : 0)).padStart(2, '0');
 ---
 <Base title={game.title} description={`${game.title}: ${game.tagline}`} image={game.keyArt || undefined}>
@@ -87,15 +90,18 @@ const n = (i: number) => String(i + (hasTrailer ? 1 : 0)).padStart(2, '0');
             {ytId
               ? <img class="tr__video" src={url(fullPoster)} alt="" loading="lazy" decoding="async" data-yt-poster />
               : <video class="tr__video" src={url(fullTrailer)} poster={url(fullPoster)} preload="none" playsinline data-full-trailer aria-label={`${game.title} trailer`}></video>}
-            <button type="button" class="tr__play" data-trailer-play data-yt={ytId || undefined} data-yt-title={`${game.title} trailer`} data-umami-event="Trailer play" data-umami-event-game={game.title}>
+            <button type="button" class="tr__play" data-trailer-play data-yt={ytId || undefined} data-yt-list={ytList || undefined} data-yt-title={`${game.title} trailer`} data-umami-event="Trailer play" data-umami-event-game={game.title}>
               <span class="tr__play-sq" aria-hidden="true"></span><span class="label">Play trailer</span>
             </button>
           </div>
         </div>
-        {game.stores.googlePlay && (
+        {(game.stores.googlePlay || ytListUrl) && (
           <div class="tr__cta" data-reveal style="--d:.2s">
-            <p class="lead">Out now on Google Play. Free to play<span class="dot">.</span></p>
-            <a class="btn btn--red" href={game.stores.googlePlay} target="_blank" rel="noopener" data-umami-event="Store: Google Play" data-umami-event-game={game.title}><Icon name="play" /> Get it on Google Play</a>
+            <p class="lead">{game.stores.googlePlay ? 'Out now on Google Play. Free to play' : `More ${game.title} videos on YouTube`}<span class="dot">.</span></p>
+            <div class="tr__btns">
+              {ytListUrl && <a class="btn btn--ghost" href={ytListUrl} target="_blank" rel="noopener" data-umami-event="YouTube playlist" data-umami-event-game={game.title}><Icon name="youtube" /> All videos on YouTube</a>}
+              {game.stores.googlePlay && <a class="btn btn--red" href={game.stores.googlePlay} target="_blank" rel="noopener" data-umami-event="Store: Google Play" data-umami-event-game={game.title}><Icon name="play" /> Get it on Google Play</a>}
+            </div>
           </div>
         )}
       </div>
@@ -226,6 +232,7 @@ const n = (i: number) => String(i + (hasTrailer ? 1 : 0)).padStart(2, '0');
   .tr.is-playing .tr__play { opacity: 0; pointer-events: none; }
   .tr__cta { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center; justify-content: space-between; margin-top: clamp(28px, 3vw, 40px); }
   .tr__cta p { margin: 0; }
+  .tr__btns { display: flex; flex-wrap: wrap; gap: 12px; }
 
   /* How to play */
   .how-sec { border-bottom: var(--rule); }
@@ -337,7 +344,7 @@ const n = (i: number) => String(i + (hasTrailer ? 1 : 0)).padStart(2, '0');
         muteOthers();
         iframe = document.createElement('iframe');
         iframe.className = 'tr__yt';
-        iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0&playsinline=1&enablejsapi=1`;
+        iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0&playsinline=1&enablejsapi=1${btn.dataset.ytList ? `&list=${encodeURIComponent(btn.dataset.ytList)}` : ''}`;
         iframe.title = btn.dataset.ytTitle || 'Trailer';
         iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
         iframe.allowFullscreen = true;
