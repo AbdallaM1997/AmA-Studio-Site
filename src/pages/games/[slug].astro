@@ -20,7 +20,10 @@ const poster = ('trailerPoster' in game && game.trailerPoster) || game.keyArt;
 // Optional full (landscape) trailer, shown in its own section under the hero
 const fullTrailer = ('fullTrailer' in game && game.fullTrailer) || '';
 const fullPoster = ('fullTrailerPoster' in game && game.fullTrailerPoster) || game.keyArt;
-const n = (i: number) => String(i + (fullTrailer ? 1 : 0)).padStart(2, '0');
+// A YouTube id wins over the mp4: the video loads from YouTube only when play is pressed
+const ytId = ('fullTrailerYoutube' in game && game.fullTrailerYoutube) || '';
+const hasTrailer = Boolean(ytId || fullTrailer);
+const n = (i: number) => String(i + (hasTrailer ? 1 : 0)).padStart(2, '0');
 ---
 <Base title={game.title} description={`${game.title}: ${game.tagline}`} image={game.keyArt || undefined}>
   <!-- Hero: text on the page column, the art panel runs to the right edge -->
@@ -41,7 +44,7 @@ const n = (i: number) => String(i + (fullTrailer ? 1 : 0)).padStart(2, '0');
           {game.stores.appStore && <a class="btn" href={game.stores.appStore} target="_blank" rel="noopener" data-umami-event="Store: App Store" data-umami-event-game={game.title}>App Store</a>}
           {game.stores.googlePlay && <a class="btn btn--red" href={game.stores.googlePlay} target="_blank" rel="noopener" data-umami-event="Store: Google Play" data-umami-event-game={game.title}><Icon name="play" /> Get it on Google Play</a>}
           {!hasStores && <a class="btn btn--red" href={url('/#newsletter')} data-umami-event="Tell me when it's out" data-umami-event-game={game.title}><Icon name="mail" /> Tell me when it's out</a>}
-          {fullTrailer
+          {hasTrailer
             ? <a class="btn btn--ghost" href="#trailer"><Icon name="play" /> Watch the trailer</a>
             : <a class="btn btn--ghost" href="#shots"><Icon name="image" /> Screenshots</a>}
         </div>
@@ -71,7 +74,7 @@ const n = (i: number) => String(i + (fullTrailer ? 1 : 0)).padStart(2, '0');
   <Checker pattern="r2kyc2krk3yr" height="40px" class="rule-b" />
 
   {/* Full trailer: landscape, plays with sound only when the visitor taps play */}
-  {fullTrailer && (
+  {hasTrailer && (
     <section id="trailer" class="tr-sec dark" aria-labelledby="tr-title">
       <div class="wrap tr-head">
         <span class="label" data-reveal>01 / Trailer</span>
@@ -81,8 +84,10 @@ const n = (i: number) => String(i + (fullTrailer ? 1 : 0)).padStart(2, '0');
       <div class="wrap">
         <div class="tr" data-reveal="wipe" style="--d:.12s">
           <div class="tr__frame">
-            <video class="tr__video" src={url(fullTrailer)} poster={url(fullPoster)} preload="none" playsinline data-full-trailer aria-label={`${game.title} trailer`}></video>
-            <button type="button" class="tr__play" data-trailer-play data-umami-event="Trailer play" data-umami-event-game={game.title}>
+            {ytId
+              ? <img class="tr__video" src={url(fullPoster)} alt="" loading="lazy" decoding="async" data-yt-poster />
+              : <video class="tr__video" src={url(fullTrailer)} poster={url(fullPoster)} preload="none" playsinline data-full-trailer aria-label={`${game.title} trailer`}></video>}
+            <button type="button" class="tr__play" data-trailer-play data-yt={ytId || undefined} data-yt-title={`${game.title} trailer`} data-umami-event="Trailer play" data-umami-event-game={game.title}>
               <span class="tr__play-sq" aria-hidden="true"></span><span class="label">Play trailer</span>
             </button>
           </div>
@@ -208,7 +213,8 @@ const n = (i: number) => String(i + (fullTrailer ? 1 : 0)).padStart(2, '0');
   .tr__sq { right: calc(var(--gutter) + 12px); bottom: clamp(28px, 3vw, 40px); }
   .tr__frame { position: relative; aspect-ratio: 16 / 9; border: 2px solid var(--ink); background: var(--black); overflow: hidden; transition: box-shadow .3s var(--ease-out), translate .3s var(--ease-out); }
   .tr:hover .tr__frame { box-shadow: 10px 10px 0 var(--red); translate: -4px -4px; }
-  .tr__video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .tr__video, .tr__yt { display: block; width: 100%; height: 100%; object-fit: cover; border: 0; }
+  .tr__yt { position: absolute; inset: 0; }
   .tr__play {
     position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
     border: 0; background: rgb(24 24 24 / .28); color: var(--cream); cursor: pointer; transition: opacity .3s var(--ease-out);
@@ -311,17 +317,46 @@ const n = (i: number) => String(i + (fullTrailer ? 1 : 0)).padStart(2, '0');
     });
   });
 
-  // Full trailer: starts with sound on the visitor's tap, then hands over to the native controls
+  // Full trailer: starts with sound on the visitor's tap. A YouTube trailer is only loaded
+  // (privacy-enhanced iframe) after that tap; an mp4 trailer hands over to the native controls.
+  const muteOthers = (except?: Element) => {
+    document.querySelectorAll<HTMLVideoElement>('video').forEach((v) => { if (v !== except) v.muted = true; });
+    document.querySelectorAll('[data-sound-toggle]').forEach((b) => {
+      b.setAttribute('aria-pressed', 'false');
+      const l = b.querySelector('[data-sound-label]'); if (l) l.textContent = 'Sound on';
+    });
+  };
   document.querySelectorAll<HTMLButtonElement>('[data-trailer-play]').forEach((btn) => {
     const box = btn.closest('.tr');
-    const video = box?.querySelector<HTMLVideoElement>('[data-full-trailer]');
-    if (!box || !video) return;
-    btn.addEventListener('click', () => {
-      document.querySelectorAll<HTMLVideoElement>('video').forEach((v) => { if (v !== video) v.muted = true; });
-      document.querySelectorAll('[data-sound-toggle]').forEach((b) => {
-        b.setAttribute('aria-pressed', 'false');
-        const l = b.querySelector('[data-sound-label]'); if (l) l.textContent = 'Sound on';
+    const frame = box?.querySelector<HTMLElement>('.tr__frame');
+    if (!box || !frame) return;
+    const ytId = btn.dataset.yt;
+    if (ytId) {
+      let iframe: HTMLIFrameElement | null = null;
+      btn.addEventListener('click', () => {
+        muteOthers();
+        iframe = document.createElement('iframe');
+        iframe.className = 'tr__yt';
+        iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0&playsinline=1&enablejsapi=1`;
+        iframe.title = btn.dataset.ytTitle || 'Trailer';
+        iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        iframe.allowFullscreen = true;
+        frame.appendChild(iframe);
+        box.classList.add('is-playing');
+        iframe.focus();
       });
+      // Leaving the section pauses it
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([e]) => {
+          if (!e.isIntersecting && iframe) iframe.contentWindow?.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+        }).observe(frame);
+      }
+      return;
+    }
+    const video = box.querySelector<HTMLVideoElement>('[data-full-trailer]');
+    if (!video) return;
+    btn.addEventListener('click', () => {
+      muteOthers(video);
       video.controls = true;
       video.play().catch(() => {});
       box.classList.add('is-playing');
