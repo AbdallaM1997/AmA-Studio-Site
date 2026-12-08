@@ -23,7 +23,7 @@ const fullPoster = ('fullTrailerPoster' in game && game.fullTrailerPoster) || ga
 // A YouTube id wins over the mp4: the video loads from YouTube only when play is pressed
 const ytId = ('fullTrailerYoutube' in game && game.fullTrailerYoutube) || '';
 const hasTrailer = Boolean(ytId || fullTrailer);
-// Optional YouTube playlist: the trailer player moves on to it, and a button links to it
+// Optional YouTube playlist: a button under the trailer links to it
 const ytList = ('youtubePlaylist' in game && game.youtubePlaylist) || '';
 const ytListUrl = ytList ? `https://www.youtube.com/playlist?list=${ytList}` : '';
 const n = (i: number) => String(i + (hasTrailer ? 1 : 0)).padStart(2, '0');
@@ -90,7 +90,7 @@ const n = (i: number) => String(i + (hasTrailer ? 1 : 0)).padStart(2, '0');
             {ytId
               ? <img class="tr__video" src={url(fullPoster)} alt="" loading="lazy" decoding="async" data-yt-poster />
               : <video class="tr__video" src={url(fullTrailer)} poster={url(fullPoster)} preload="none" playsinline data-full-trailer aria-label={`${game.title} trailer`}></video>}
-            <button type="button" class="tr__play" data-trailer-play data-yt={ytId || undefined} data-yt-list={ytList || undefined} data-yt-title={`${game.title} trailer`} data-umami-event="Trailer play" data-umami-event-game={game.title}>
+            <button type="button" class="tr__play" data-trailer-play data-yt={ytId || undefined} data-yt-title={`${game.title} trailer`} data-umami-event="Trailer play" data-umami-event-game={game.title}>
               <span class="tr__play-sq" aria-hidden="true"></span><span class="label">Play trailer</span>
             </button>
           </div>
@@ -219,8 +219,9 @@ const n = (i: number) => String(i + (hasTrailer ? 1 : 0)).padStart(2, '0');
   .tr__sq { right: calc(var(--gutter) + 12px); bottom: clamp(28px, 3vw, 40px); }
   .tr__frame { position: relative; aspect-ratio: 16 / 9; border: 2px solid var(--ink); background: var(--black); overflow: hidden; transition: box-shadow .3s var(--ease-out), translate .3s var(--ease-out); }
   .tr:hover .tr__frame { box-shadow: 10px 10px 0 var(--red); translate: -4px -4px; }
-  .tr__video, .tr__yt { display: block; width: 100%; height: 100%; object-fit: cover; border: 0; }
-  .tr__yt { position: absolute; inset: 0; }
+  .tr__video { display: block; width: 100%; height: 100%; object-fit: cover; border: 0; }
+  /* The YouTube iframe is added by script, so it needs a global selector to get these styles */
+  .tr__frame :global(.tr__yt) { position: absolute; inset: 0; z-index: 2; display: block; width: 100%; height: 100%; border: 0; }
   .tr__play {
     position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
     border: 0; background: rgb(24 24 24 / .28); color: var(--cream); cursor: pointer; transition: opacity .3s var(--ease-out);
@@ -344,7 +345,7 @@ const n = (i: number) => String(i + (hasTrailer ? 1 : 0)).padStart(2, '0');
         muteOthers();
         iframe = document.createElement('iframe');
         iframe.className = 'tr__yt';
-        iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0&playsinline=1&enablejsapi=1${btn.dataset.ytList ? `&list=${encodeURIComponent(btn.dataset.ytList)}` : ''}`;
+        iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0&playsinline=1&enablejsapi=1`;
         iframe.title = btn.dataset.ytTitle || 'Trailer';
         iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
         iframe.allowFullscreen = true;
