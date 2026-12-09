@@ -38,7 +38,7 @@ const squares = (t: string) => (t === 'red' ? ['yellow', 'black'] : t === 'black
       {latest && (
         <a href={url(`/news/${latest.slug}/`)} class="nhero__feat on-light" style={`background:${themeBg(latest.theme)}`} data-reveal="wipe" data-parallax>
           {latest.image
-            ? <img class="nhero__img" src={url(latest.image)} alt="" data-depth="-14" />
+            ? <img class="nhero__img" src={url(('cover' in latest && latest.cover) || latest.image)} style={('cover' in latest && latest.cover) ? 'object-position:50% 35%' : undefined} alt="" data-depth="-14" />
             : <span class="nhero__logo" data-depth="10"><Logo size="clamp(100px, 10vw, 150px)" /></span>}
           <span class="sq-wrap" data-depth="30" style="left:7%;top:10%"><span class={`sq sq--${squares(latest.theme)[0]} float`} style="width:56px;height:56px;transform:rotate(16deg)"></span></span>
           <span class="nhero__card">

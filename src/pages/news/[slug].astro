@@ -48,7 +48,7 @@ const squares = post.theme === 'red' ? ['yellow', 'black'] : post.theme === 'bla
 
         <div class="post-hero__art on-light" style={`background:${bg}`} data-reveal="wipe" data-parallax>
           {post.image
-            ? <img class="post-hero__img" src={url(post.image)} alt="" data-depth="-14" />
+            ? <img class="post-hero__img" src={url(('cover' in post && post.cover) || post.image)} style={('cover' in post && post.cover) ? 'object-position:50% 35%' : undefined} alt="" data-depth="-14" />
             : <div class="post-hero__logo" data-depth="10"><Logo size="clamp(110px, 12vw, 170px)" /></div>}
           <span class="sq-wrap" data-depth="34" style="left:7%;top:10%"><span class={`sq sq--${squares[0]} float`} style="width:64px;height:64px;transform:rotate(16deg)"></span></span>
           <span class="sq-wrap" data-depth="-22" style="right:8%;bottom:12%"><span class={`sq sq--${squares[1]} float`} style="width:38px;height:38px;transform:rotate(-12deg);--delay:-2s"></span></span>

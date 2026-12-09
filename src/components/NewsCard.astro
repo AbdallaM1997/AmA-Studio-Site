@@ -9,7 +9,7 @@ const date = new Date(post.date + 'T12:00:00').toLocaleDateString('en-GB', { day
 ---
 <a href={url(`/news/${post.slug}/`)} class="ncard" data-tilt>
   <div class="ncard__art" style={`background:${bg}`}>
-    {post.image ? <img src={url(post.image)} alt="" loading="lazy" /> : <span class={`sq sq--${sq} ncard__sq`} aria-hidden="true"></span>}
+    {post.image ? <img src={url(('cover' in post && post.cover) || post.image)} style={('cover' in post && post.cover) ? 'object-position:50% 35%' : undefined} alt="" loading="lazy" /> : <span class={`sq sq--${sq} ncard__sq`} aria-hidden="true"></span>}
   </div>
   <div class="ncard__body">
     <span class="label ncard__meta">{post.category} · <time datetime={post.date}>{date}</time></span>

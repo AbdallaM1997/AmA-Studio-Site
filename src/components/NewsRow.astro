@@ -21,7 +21,7 @@ const date = new Date(post.date + 'T12:00:00').toLocaleDateString('en-GB', { day
         <span class="nrow__ex">{post.excerpt}</span>
       </span>
       <span class="nrow__thumb" style={`background:${bg}`} aria-hidden="true">
-        {post.image ? <img src={url(post.image)} alt="" loading="lazy" /> : <span class={`sq sq--${sq} nrow__sq`}></span>}
+        {post.image ? <img src={url(('cover' in post && post.cover) || post.image)} style={('cover' in post && post.cover) ? 'object-position:50% 35%' : undefined} alt="" loading="lazy" /> : <span class={`sq sq--${sq} nrow__sq`}></span>}
       </span>
       <span class="nrow__arrow" aria-hidden="true">→</span>
     </span>
