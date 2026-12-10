@@ -2,6 +2,8 @@
 // Everything here is optional polish: the site works and reads fine without JS,
 // and every effect is switched off for people who ask for reduced motion.
 
+import { setupShorts } from './ytshort.js';
+
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = window.matchMedia('(pointer: fine)').matches;
 
@@ -415,6 +417,7 @@ export function runMotion() {
   // The pager measures every section; doing it after the first paint keeps it off the critical path
   requestAnimationFrame(() => setTimeout(setupSections));
   setupVideos();
+  setupShorts();
   setupNewsletter();
   setupParallax();
   setupToy();

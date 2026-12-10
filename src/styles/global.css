@@ -272,7 +272,16 @@ html.splash-on .pager { display: none; }
   position: relative; background: var(--black); padding: 7px; border: 0; border-radius: 44px;
   box-shadow: 0 0 0 4px var(--burgundy-metal), 12px 12px 0 4px var(--black);
 }
-.iphone > video, .iphone > img, .iphone > .iphone__screen { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 37px; overflow: hidden; }
+.iphone > video, .iphone > img, .iphone > .iphone__screen, .iphone > .yt-short { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 37px; overflow: hidden; }
+/* Every gameplay video (mp4 or YouTube Short) is 9:16, so the screen is 9:16 too: the phone's
+   width follows its height (--h) minus the 7px bezel on each side, and nothing gets cut. */
+.iphone--169 { height: var(--h); width: calc((var(--h) - 14px) * 9 / 16 + 14px); aspect-ratio: auto; }
+/* YouTube Short in a phone (src/scripts/ytshort.js adds the iframe over the poster) */
+.yt-short { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.yt-short > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.yt-short__frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; opacity: 0; transition: opacity .5s var(--ease-out); }
+.yt-short__frame.is-loaded { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .yt-short__frame { transition: none; } }
 .iphone__island {
   position: absolute; z-index: 3; top: 17px; left: 50%; width: 30%; height: 22px; margin-left: -15%;
   background: var(--black); border-radius: 999px; pointer-events: none;

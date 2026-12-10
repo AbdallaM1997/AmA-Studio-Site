@@ -60,11 +60,11 @@ const n = (i: number) => String(i + (hasTrailer ? 1 : 0)).padStart(2, '0');
         <span class="stage-sq" aria-hidden="true" data-depth="-10" style={`--stage:${game.theme === 'yellow' ? 'var(--cream)' : 'var(--yellow)'}`}></span>
         <span class="sq-wrap" data-depth="30" style="left:7%;top:10%"><span class="sq sq--yellow float" style="width:72px;height:72px;transform:rotate(16deg)"></span></span>
         <span class="sq-wrap" data-depth="-24" style="right:8%;bottom:12%"><span class="sq sq--cream float" style="width:52px;height:52px;transform:rotate(-10deg);--delay:-2s"></span></span>
-        <div class:list={["phone iphone", { "phone--short": shortId }]} data-reveal="pop" style="--d:.45s" data-depth="14">
+        <div class="phone iphone iphone--169" data-reveal="pop" style="--d:.45s" data-depth="14">
           <span class="iphone__island" aria-hidden="true"></span>
           <div class="phone__screen iphone__screen on-light">
             {shortId
-              ? <div class="phone__yt-box" data-yt-short={shortId} data-yt-title={`${game.title} gameplay`}><img src={url(poster)} alt={`${game.title} gameplay`} /></div>
+              ? <div class="yt-short" data-yt-short={shortId} data-yt-title={`${game.title} gameplay`}><img src={url(poster)} alt={`${game.title} gameplay`} /></div>
               : game.trailer
               ? <video src={url(game.trailer)} poster={url(poster)} muted loop playsinline preload="none" data-lazy-video aria-label={`${game.title} gameplay`}></video>
               : game.keyArt ? <img src={url(game.keyArt)} alt={`${game.title} key art`} /> : <span class="label">Gameplay video</span>}
@@ -209,16 +209,10 @@ const n = (i: number) => String(i + (hasTrailer ? 1 : 0)).padStart(2, '0');
     flex: 1 1 440px; min-width: 0; min-height: clamp(600px, 52vw, 760px); position: relative; overflow: hidden;
     display: flex; flex-direction: column; gap: 22px; align-items: center; justify-content: center; padding-block: 40px;
   }
-  .phone { width: 260px; height: 564px; --h: 564px; z-index: 2; transition: translate .6s var(--ease-out); }
-  /* A YouTube Short is 9:16: the screen (phone minus the 7px bezel) matches it, so nothing is cut */
-  .phone--short { width: 296px; --h: calc((296px - 14px) * 16 / 9 + 14px); height: var(--h); }
+  /* 9:16 screen via .iphone--169 (global.css): 529px tall makes a 296px wide phone */
+  .phone { --h: 529px; z-index: 2; transition: translate .6s var(--ease-out); }
   .phone__screen { background: var(--yellow); display: flex; align-items: center; justify-content: center; }
   .phone__screen video, .phone__screen img { width: 100%; height: 100%; object-fit: cover; }
-  .phone__yt-box { position: relative; width: 100%; height: 100%; overflow: hidden; }
-  /* The Short's iframe is added by script, so it needs a global selector. 9:16, centered, cropped to the screen */
-  .phone__yt-box :global(.phone__yt) { position: absolute; top: 0; left: 50%; height: 100%; width: auto; aspect-ratio: 9 / 16; translate: -50% 0; border: 0; pointer-events: none; opacity: 0; transition: opacity .5s var(--ease-out); }
-  .phone__yt-box :global(.phone__yt.is-loaded) { opacity: 1; }
-  /* Trailer autoplays muted (browsers require it); this turns the music on */
   .phone__sound { position: relative; z-index: 2; }
   .phone__sound-sq { width: 12px; height: 12px; background: var(--red); transform: rotate(-14deg); transition: transform .35s var(--ease-pop); }
   .phone__sound[aria-pressed="true"] .phone__sound-sq { transform: rotate(31deg) scale(1.2); }
@@ -323,36 +317,10 @@ const n = (i: number) => String(i + (hasTrailer ? 1 : 0)).padStart(2, '0');
 </style>
 
 <script>
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const ytCmd = (f: HTMLIFrameElement | null | undefined, func: string, args: unknown[] = []) =>
-    f?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
+  import { ytCmd, loadShort, shortFrame } from '../../scripts/ytshort.js';
 
-  // Phone YouTube Short: loads near the screen, plays muted on a loop, pauses off screen.
-  // With reduced motion it stays on the poster until the visitor asks for sound.
-  const shortBox = document.querySelector<HTMLElement>('[data-yt-short]');
-  let shortFrame: HTMLIFrameElement | null = null;
-  const loadShort = (withSound = false) => {
-    if (!shortBox || shortFrame) return shortFrame;
-    const id = encodeURIComponent(shortBox.dataset.ytShort || '');
-    const f = document.createElement('iframe');
-    f.className = 'phone__yt';
-    f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=${withSound ? 0 : 1}&loop=1&playlist=${id}&controls=0&playsinline=1&rel=0&iv_load_policy=3&disablekb=1&enablejsapi=1`;
-    f.title = shortBox.dataset.ytTitle || 'Gameplay';
-    f.allow = 'autoplay; encrypted-media';
-    f.tabIndex = -1;
-    f.addEventListener('load', () => f.classList.add('is-loaded'), { once: true });
-    shortBox.appendChild(f);
-    shortFrame = f;
-    return f;
-  };
-  if (shortBox && !reduceMotion) {
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([e]) => {
-        if (e.isIntersecting) { if (!shortFrame) loadShort(); else ytCmd(shortFrame, 'playVideo'); }
-        else ytCmd(shortFrame, 'pauseVideo');
-      }, { rootMargin: '200px 0px' }).observe(shortBox);
-    } else loadShort();
-  }
+  // The phone's YouTube Short is loaded and looped by ytshort.js (via motion.js); this page adds sound.
+  const shortBox = document.querySelector<HTMLElement>('.phone [data-yt-short]');
 
   // Trailer sound toggle (phone): works for the mp4 and for the YouTube Short
   document.querySelectorAll<HTMLButtonElement>('[data-sound-toggle]').forEach((btn) => {
@@ -365,12 +333,13 @@ const n = (i: number) => String(i + (hasTrailer ? 1 : 0)).padStart(2, '0');
       if (video) {
         video.muted = !turnOn;
         if (turnOn) { video.currentTime = 0; video.play().catch(() => {}); }
-      } else if (!shortFrame) {
-        loadShort(turnOn);
+      } else if (!shortFrame(shortBox)) {
+        loadShort(shortBox, turnOn);
       } else if (turnOn) {
-        ytCmd(shortFrame, 'seekTo', [0, true]); ytCmd(shortFrame, 'unMute'); ytCmd(shortFrame, 'playVideo');
+        const f = shortFrame(shortBox);
+        ytCmd(f, 'seekTo', [0, true]); ytCmd(f, 'unMute'); ytCmd(f, 'playVideo');
       } else {
-        ytCmd(shortFrame, 'mute');
+        ytCmd(shortFrame(shortBox), 'mute');
       }
       btn.setAttribute('aria-pressed', String(turnOn));
       label.textContent = turnOn ? 'Sound off' : 'Sound on';
@@ -381,7 +350,7 @@ const n = (i: number) => String(i + (hasTrailer ? 1 : 0)).padStart(2, '0');
   // (privacy-enhanced iframe) after that tap; an mp4 trailer hands over to the native controls.
   const muteOthers = (except?: Element) => {
     document.querySelectorAll<HTMLVideoElement>('video').forEach((v) => { if (v !== except) v.muted = true; });
-    ytCmd(shortFrame, 'mute');
+    document.querySelectorAll<HTMLIFrameElement>('.yt-short__frame').forEach((f) => ytCmd(f, 'mute'));
     document.querySelectorAll('[data-sound-toggle]').forEach((b) => {
       b.setAttribute('aria-pressed', 'false');
       const l = b.querySelector('[data-sound-label]'); if (l) l.textContent = 'Sound on';

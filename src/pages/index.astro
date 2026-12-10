@@ -71,10 +71,12 @@ const themeBg = (t: string) => ({ red: 'var(--red)', yellow: 'var(--yellow)', bl
       <div class="hband">
         <a href={url(`/games/${featured.slug}/`)} class="hband__art on-light" style={`background:${themeBg(featured.theme)}`} data-reveal="wipe" data-parallax tabindex="-1" aria-hidden="true">
           <span class="stage-sq" aria-hidden="true" data-depth="-10" style={`--stage:${stageBg(featured.theme)}`}></span>
-          {featured.trailer && (
-            <div class="hband__phone iphone" data-depth="14">
+          {(featured.trailer || ('trailerYoutube' in featured && featured.trailerYoutube)) && (
+            <div class="hband__phone iphone iphone--169" data-depth="14">
               <span class="iphone__island" aria-hidden="true"></span>
-              <video class="hband__media" src={url(featured.trailer)} poster={url(('trailerPoster' in featured && featured.trailerPoster) || featured.keyArt)} muted loop playsinline preload="none" data-lazy-video></video>
+              {('trailerYoutube' in featured && featured.trailerYoutube)
+                ? <div class="yt-short" data-yt-short={featured.trailerYoutube} data-yt-title={`${featured.title} gameplay`}><img src={url(('trailerPoster' in featured && featured.trailerPoster) || featured.keyArt)} alt="" loading="lazy" /></div>
+                : <video class="hband__media" src={url(featured.trailer)} poster={url(('trailerPoster' in featured && featured.trailerPoster) || featured.keyArt)} muted loop playsinline preload="none" data-lazy-video></video>}
             </div>
           )}
           <span class="sq-wrap" data-depth="26" style="right:8%;top:10%"><span class="sq sq--yellow float" style="width:54px;height:54px;transform:rotate(16deg)"></span></span>
@@ -392,7 +394,7 @@ const themeBg = (t: string) => ({ red: 'var(--red)', yellow: 'var(--yellow)', bl
   /* Trailer: the whole portrait video in a phone frame, key art behind it */
   .hband__art { display: flex; align-items: center; justify-content: center; }
   .hband__phone {
-    position: relative; z-index: 2; height: clamp(380px, 34vw, 580px); aspect-ratio: 9 / 19.5; --h: clamp(380px, 34vw, 580px);
+    position: relative; z-index: 2; --h: clamp(380px, 34vw, 580px);
     transition: translate .6s var(--ease-out);
   }
   .hband__text {
