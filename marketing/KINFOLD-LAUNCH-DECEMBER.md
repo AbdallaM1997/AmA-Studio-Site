@@ -36,18 +36,23 @@ All at **9 pm Cairo** unless noted. Each folder in `marketing/plan/` has the fil
 | Date | Post | Folder | Where |
 |---|---|---|---|
 | **Tue 8 Dec** | **Kinfold is out now: official trailer (60 s)**. Pin it everywhere. | `2026-12-08-kinfold-launch` | IG + FB Reels, TikTok, YouTube (main + Short), LinkedIn |
-| Wed 9 Dec | "Out now" Story with a Link sticker + poll. Same clip on TikTok. | `2026-12-09-kinfold-out-now-story` | IG + FB Stories, TikTok |
-| Thu 10 Dec | Card of the week: Koshari (moved from 8 Dec, caption now says out now) | `2026-12-10-card-of-the-week-koshari` | IG + FB carousel |
+| **Wed 9 Dec** | **"Breaking news from the palace!" AI launch reel (24.5 s).** Needs Abdallah's OK first. | `2026-12-09-launch-reel-palace` | IG + FB Reels, TikTok, YouTube Shorts |
+| Wed 9 Dec | Stories: "Out now" Story (Level 10) with a Link sticker, then the link frame from the story kit | `2026-12-09-kinfold-out-now-story`, `2026-12-09-story-kit` | IG + FB Stories |
+| Thu 10 Dec | Card of the week: Koshari. Story: Android-or-iPhone poll frame | `2026-12-10-card-of-the-week-koshari`, `2026-12-09-story-kit` | IG + FB carousel, TikTok photo mode |
+| Fri 11 Dec | TikTok: the "Out now" Level 10 clip (moved from 9 Dec: TikTok likes gameplay). Story: "Which level are you on?" question frame | `2026-12-09-kinfold-out-now-story`, `2026-12-09-story-kit` | TikTok, IG + FB Stories |
 | Sat 12 Dec | Tutankhamun reel, out-now cut (35 s) | `2026-12-12-tutankhamun-out-now` | IG + FB Reels, TikTok, Shorts |
-| Mon 14 Dec | Anubis 15 s, out-now cut. First install ad (section 5). | `2026-12-14-anubis-out-now` | IG + FB Reels, TikTok, Shorts |
+| Sun 13 Dec | "Out now on Google Play" poster (replaces the old launch poster that says iOS) | `2026-12-13-google-play-poster` | IG + FB, LinkedIn |
+| Mon 14 Dec | Anubis 15 s, out-now cut. First install ad (section 5), with the palace launch reel as the second creative. | `2026-12-14-anubis-out-now` | IG + FB Reels, TikTok, Shorts |
+| Tue 15 Dec | How to play carousel (5 slides) | `2026-12-15-how-to-play` | IG + FB carousel, TikTok photo mode |
 | Thu 17 Dec | Ramses 15 s, out-now cut | `2026-12-17-ramses-out-now` | IG + FB Reels, TikTok, Shorts |
-| Sun 20 Dec | Back to the normal rhythm (Sun / Tue / Thu): gameplay clips, "where does this card go?", card of the week. End every caption with "Out now on Google Play. Link in bio." | — | — |
+| Sun 20 Dec | Card of the week: the Felucca. Mon 21 Dec Story: Felucca quiz frame | `2026-12-20-card-of-the-week-felucca`, `2026-12-09-story-kit` | IG + FB carousel, TikTok photo mode |
+| From Tue 22 Dec | Back to the normal rhythm (Sun / Tue / Thu): gameplay clips, "where does this card go?", card of the week. End every caption with "Out now on Google Play. Link in bio." | — | — |
 
 **If the Koshari carousel was already scheduled in Business Suite for 8 Dec:** move it to 10 Dec and paste the new caption.
 
 ### Every day this week
 - **Bio link on every profile:** the Google Play link (or the site's Kinfold page if you want one link for both stores later).
-- **Stories:** re-share each new post to Stories with a Link sticker to Google Play. A "Which level are you on?" question sticker on Fri 11 Dec.
+- **Stories:** re-share each new post to Stories with a Link sticker to Google Play. Use the frames in `2026-12-09-story-kit` (link, poll, question, quiz).
 - **Comments:** reply to every comment in the first hour. Pin a comment under each reel with the Play link (Facebook, YouTube) or "Link in bio" (Instagram, TikTok).
 - **LinkedIn:** the launch post on 8 Dec, then share it from your personal profile on 9 Dec. Personal shares usually reach more people than the page.
 - **Newsletter:** send one "Kinfold is out now" email to the list with the Play button and the trailer (link to the site's Kinfold page so the trailer plays there).
