@@ -10,8 +10,10 @@ import Icon from '../../components/Icon.astro';
 const statusLabel: Record<string, string> = { 'coming-soon': 'Coming soon', live: 'Out now', 'in-lab': 'In the lab' };
 const stageBg = (t: string) => (t === 'yellow' ? 'var(--cream)' : 'var(--yellow)');
 const themeBg = (t: string) => ({ red: 'var(--red)', yellow: 'var(--yellow)', black: 'var(--black)', 'warm-red': 'var(--warm-red)' } as Record<string, string>)[t] ?? 'var(--red)';
+// Games played sideways get a landscape phone and 16:9 screenshots
+const isLand = (g: object) => 'orientation' in g && g.orientation === 'landscape';
 const featured = games.find((g) => g.featured) ?? games[0];
-const platforms = [...new Set(games.flatMap((g) => g.platforms))];
+const platforms = [...new Set(games.flatMap((g) => g.platforms))].filter((p) => !p.endsWith(" soon"));
 ---
 <Base title="Games" description={`All games by ${site.name}.`}>
   <!-- Hero: title on the left, the featured game runs to the right edge -->
@@ -55,7 +57,7 @@ const platforms = [...new Set(games.flatMap((g) => g.platforms))];
         <a href={url(`/games/${g.slug}/`)} class="gband__art on-light" style={`background:${themeBg(g.theme)}`} data-reveal="wipe" data-parallax tabindex="-1" aria-hidden="true">
           <span class="stage-sq" aria-hidden="true" data-depth="-10" style={`--stage:${stageBg(g.theme)}`}></span>
           {(g.trailer || ('trailerYoutube' in g && g.trailerYoutube))
-            ? <div class="gband__phone iphone iphone--169" data-depth="14"><span class="iphone__island" aria-hidden="true"></span>{('trailerYoutube' in g && g.trailerYoutube)
+            ? <div class:list={['gband__phone', 'iphone', isLand(g) ? 'iphone--land' : 'iphone--169']} data-depth="14"><span class="iphone__island" aria-hidden="true"></span>{('trailerYoutube' in g && g.trailerYoutube)
               ? <div class="yt-short" data-yt-short={g.trailerYoutube} data-yt-title={`${g.title} gameplay`}><img src={url(('trailerPoster' in g && g.trailerPoster) || g.keyArt)} alt="" loading="lazy" /></div>
               : <video class="gband__media" src={url(g.trailer)} poster={url(('trailerPoster' in g && g.trailerPoster) || g.keyArt)} muted loop playsinline preload="none" data-lazy-video></video>}</div>
             : !g.keyArt && <span class="ghero__logo" data-depth="10"><Logo size="clamp(90px, 9vw, 130px)" /></span>}
@@ -72,7 +74,7 @@ const platforms = [...new Set(games.flatMap((g) => g.platforms))];
           <p class="lead gband__tagline" data-reveal style="--d:.14s">{g.tagline}</p>
           <p class="gband__desc" data-reveal style="--d:.2s">{g.description}</p>
           {g.screenshots.length > 0 && (
-            <div class="gband__shots" data-stagger="0.06" aria-hidden="true">
+            <div class:list={['gband__shots', { 'gband__shots--land': isLand(g) }]} data-stagger="0.06" aria-hidden="true">
               {g.screenshots.slice(0, 4).map((s) => <span class="gband__shot" data-reveal="pop"><img src={url(s)} alt="" loading="lazy" /></span>)}
             </div>
           )}
@@ -160,6 +162,7 @@ const platforms = [...new Set(games.flatMap((g) => g.platforms))];
   .gband__desc { margin: 0; max-width: 600px; font-size: 17px; }
   .gband__shots { display: flex; gap: 12px; margin-top: 8px; }
   .gband__shot { width: clamp(64px, 7vw, 96px); aspect-ratio: 9 / 16; border: 2px solid var(--black); border-radius: 12px; overflow: hidden; background: var(--black); transition: transform .35s var(--ease-pop); }
+  .gband__shots--land .gband__shot { width: clamp(72px, 9vw, 132px); aspect-ratio: 16 / 9; border-radius: 8px; }
   .gband__shot:nth-child(odd) { transform: rotate(-4deg); }
   .gband__shot:nth-child(even) { transform: rotate(3deg) translateY(8px); }
   .gband__shot:hover { transform: rotate(0) translateY(-6px) scale(1.06); }

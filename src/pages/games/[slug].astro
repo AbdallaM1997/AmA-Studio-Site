@@ -29,6 +29,8 @@ const hasTrailer = Boolean(ytId || fullTrailer);
 // Optional YouTube playlist: a button under the trailer links to it
 const ytList = ('youtubePlaylist' in game && game.youtubePlaylist) || '';
 const ytListUrl = ytList ? `https://www.youtube.com/playlist?list=${ytList}` : '';
+// Games played sideways get a landscape phone and 16:9 screenshots
+const land = 'orientation' in game && game.orientation === 'landscape';
 const n = (i: number) => String(i + (hasTrailer ? 1 : 0)).padStart(2, '0');
 ---
 <Base title={game.title} description={`${game.title}: ${game.tagline}`} image={game.keyArt || undefined}>
@@ -60,7 +62,7 @@ const n = (i: number) => String(i + (hasTrailer ? 1 : 0)).padStart(2, '0');
         <span class="stage-sq" aria-hidden="true" data-depth="-10" style={`--stage:${game.theme === 'yellow' ? 'var(--cream)' : 'var(--yellow)'}`}></span>
         <span class="sq-wrap" data-depth="30" style="left:7%;top:10%"><span class="sq sq--yellow float" style="width:72px;height:72px;transform:rotate(16deg)"></span></span>
         <span class="sq-wrap" data-depth="-24" style="right:8%;bottom:12%"><span class="sq sq--cream float" style="width:52px;height:52px;transform:rotate(-10deg);--delay:-2s"></span></span>
-        <div class="phone iphone iphone--169" data-reveal="pop" style="--d:.45s" data-depth="14">
+        <div class:list={['phone', 'iphone', land ? 'iphone--land' : 'iphone--169']} data-reveal="pop" style="--d:.45s" data-depth="14">
           <span class="iphone__island" aria-hidden="true"></span>
           <div class="phone__screen iphone__screen on-light">
             {shortId
@@ -139,7 +141,7 @@ const n = (i: number) => String(i + (hasTrailer ? 1 : 0)).padStart(2, '0');
       </div>
       {game.screenshots.length > 0 && <span class="label shots-hint" data-reveal style="--d:.16s">Tap a screen to look closer</span>}
     </div>
-    <div class="shots" data-stagger="0.07">
+    <div class:list={['shots', { 'shots--land': land }]} data-stagger="0.07">
       {shots.map((src, i) => (
         <div class="shot" data-reveal="pop">
           {src
@@ -181,7 +183,7 @@ const n = (i: number) => String(i + (hasTrailer ? 1 : 0)).padStart(2, '0');
     )}
   </section>
 
-  <dialog class="lb" data-lightbox aria-label={`${game.title} screenshot`}>
+  <dialog class:list={['lb', { 'lb--land': land }]} data-lightbox aria-label={`${game.title} screenshot`}>
     <img class="lb__img" src="" alt="" data-lightbox-img />
     <button type="button" class="btn btn--small lb__close" data-lightbox-close>Close</button>
   </dialog>
@@ -272,6 +274,8 @@ const n = (i: number) => String(i + (hasTrailer ? 1 : 0)).padStart(2, '0');
   .shot:nth-child(odd) .shot__screen { transform: rotate(-2deg); }
   .shot:nth-child(even) .shot__screen { transform: rotate(2deg) translateY(14px); }
   button.shot__screen:hover, button.shot__screen:focus-visible { transform: rotate(0) translateY(-8px); box-shadow: 10px 10px 0 var(--red); }
+  .shots--land .shot { flex-basis: clamp(280px, 36vw, 520px); }
+  .shots--land .shot__screen { aspect-ratio: 16 / 9; }
   .shot__screen img { width: 100%; height: 100%; object-fit: cover; }
   div.shot__screen { cursor: default; background: var(--cream); border: 10px solid var(--black); }
 
@@ -294,6 +298,7 @@ const n = (i: number) => String(i + (hasTrailer ? 1 : 0)).padStart(2, '0');
 
   /* Lightbox */
   .lb { border: 0; padding: 0; background: transparent; max-width: min(92vw, 520px); max-height: 92vh; overflow: visible; }
+  .lb--land { max-width: min(92vw, 1200px); }
   .lb::backdrop { background: rgb(24 24 24 / .86); }
   .lb[open] { animation: lb-pop .35s var(--ease-pop); }
   @keyframes lb-pop { from { opacity: 0; transform: scale(.88) rotate(-3deg); } to { opacity: 1; transform: none; } }

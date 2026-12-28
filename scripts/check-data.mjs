@@ -42,6 +42,7 @@ if (games) {
     }
     if (g.status && !STATUS.includes(g.status)) errors.push(`games.json[${i}]: status must be ${STATUS.join(', ')}`);
     if (g.status === 'live' && !g.stores?.appStore && !g.stores?.googlePlay) errors.push(`games.json[${i}] (${g.slug}): live game needs at least one store link`);
+    if (g.orientation && !['portrait', 'landscape'].includes(g.orientation)) errors.push(`games.json[${i}] (${g.slug}): orientation must be portrait or landscape`);
     if (!g.keyArt) warn.push(`games.json: ${g.slug} has no key art yet`);
   });
 }

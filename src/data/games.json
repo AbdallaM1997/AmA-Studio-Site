@@ -85,5 +85,50 @@
       "Play in English or Arabic"
     ],
     "supportEmail": ""
+  },
+  {
+    "slug": "shababeek",
+    "title": "Shababeek",
+    "status": "in-lab",
+    "featured": false,
+    "genre": "Story",
+    "theme": "red",
+    "orientation": "landscape",
+    "tagline": "Repair what he left behind. Open every window.",
+    "description": "Nour finds twelve tapes and twelve broken things that belonged to her father, a radio repairman. Every repair brings back a memory. Shababeek is Arabic for windows.",
+    "platforms": ["iOS", "Android", "PC soon"],
+    "price": "Free",
+    "releaseDate": "",
+    "keyArt": "/images/games/shababeek/key-art.jpg",
+    "icon": "/images/games/shababeek/icon.png",
+    "trailer": "/videos/shababeek-trailer.mp4",
+    "trailerPoster": "/images/games/shababeek/trailer-poster.jpg",
+    "fullTrailer": "/videos/shababeek-trailer.mp4",
+    "fullTrailerPoster": "/images/games/shababeek/trailer-poster.jpg",
+    "screenshots": [
+      "/images/games/shababeek/screenshot-01.jpg",
+      "/images/games/shababeek/screenshot-02.jpg",
+      "/images/games/shababeek/screenshot-03.jpg",
+      "/images/games/shababeek/screenshot-04.jpg",
+      "/images/games/shababeek/screenshot-05.jpg",
+      "/images/games/shababeek/screenshot-06.jpg"
+    ],
+    "stores": {
+      "appStore": "",
+      "googlePlay": ""
+    },
+    "howToPlay": [
+      { "title": "Open it up", "text": "Pick a window and take its object to the bench. Turn the screws, brush off the dust and look inside." },
+      { "title": "Mend it", "text": "Find the broken part, keep what was hidden behind it, and put it all back together." },
+      { "title": "Watch it return", "text": "The memory starts as pale paper. Your repair brings back its color and its sound." }
+    ],
+    "features": [
+      "Twelve chapters, from a Nubian village in 1964 to today",
+      "Hand-held repairs: a radio, a sewing machine, a film projector",
+      "Watercolor scenes with original music",
+      "No timers and no way to lose",
+      "Play in English or Egyptian Arabic"
+    ],
+    "supportEmail": ""
   }
 ]
